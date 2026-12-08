@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "amazon-tr-unofficial-sdk"
+version = "0.1.0"
+description = "Unofficial Amazon Türkiye API client"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+keywords = ["amazon-tr", "amazon-tr-api", "unofficial", "sdk", "maviapi"]
+
+[project.urls]
+Homepage = "https://maviapi.com/apis/amazon-com-tr"
+Repository = "https://github.com/maviapi-sdks/amazon-tr-unofficial-sdk"
+
+[tool.setuptools]
+packages = ["amazon_tr_sdk"]

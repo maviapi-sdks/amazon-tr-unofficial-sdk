@@ -1,0 +1,32 @@
+{
+  "name": "amazon-tr-unofficial-sdk",
+  "version": "0.1.0",
+  "description": "Unofficial Amazon Türkiye API client",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./javascript/index.d.ts",
+      "default": "./javascript/index.js"
+    }
+  },
+  "types": "./javascript/index.d.ts",
+  "files": [
+    "javascript"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "amazon-tr",
+    "amazon-tr-api",
+    "unofficial",
+    "sdk",
+    "maviapi"
+  ],
+  "homepage": "https://maviapi.com/apis/amazon-com-tr",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/maviapi-sdks/amazon-tr-unofficial-sdk.git"
+  },
+  "license": "MIT"
+}

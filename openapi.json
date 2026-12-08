@@ -1,0 +1,3265 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Amazon Türkiye API",
+    "version": "2026-12-05",
+    "description": "Search, browse best sellers and fetch product details (price, availability, ratings, specs) and customer reviews from Amazon Türkiye (amazon.com.tr).\n\nEvery request needs an API key in the `Authorization: Bearer <key>` header. Create one at https://maviapi.com/dashboard/keys. A successful request uses one credit, unless its operation says more (`x-credits`). That price covers 200 rows (or the operation's `x-credits-rows`); a request that returns more pays it again for each further page of that many rows. The `x-maviapi-credits` response header says what a request cost. A query param an operation does not take is ignored and named in the `x-maviapi-unknown-params` response header; send the `x-maviapi-strict: 1` request header to have such a request refused with a free `400 unknown_param` instead.\n\nEndpoint reference with live examples: https://maviapi.com/apis/amazon-com-tr",
+    "termsOfService": "https://maviapi.com/terms"
+  },
+  "externalDocs": {
+    "description": "API page",
+    "url": "https://maviapi.com/apis/amazon-com-tr"
+  },
+  "servers": [
+    {
+      "url": "https://api.maviapi.com/v1/sites/amazon-com-tr"
+    }
+  ],
+  "security": [
+    {
+      "maviapiKey": []
+    }
+  ],
+  "paths": {
+    "/bestsellers": {
+      "get": {
+        "operationId": "bestsellers",
+        "summary": "Bestsellers",
+        "description": "Ranked Amazon Türkiye best sellers for a department, 50 per page.\n\nOnly the first ~30 rows of a page carry title, image, price (TRY), rating and rating count; the rest carry rank and ASIN only (other fields null), so call /products/{asin} for those.\n\nEach successful request uses 5 credits.\n\nAn answer is kept up to 6 hours and given again to the same request; `age` (or the `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or `max_age=0` to read the site now.",
+        "x-credits": 5,
+        "x-maviapi-stored-for": 21600,
+        "parameters": [
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "description": "department slug, e.g. \"electronics\", \"kitchen\", \"books\"",
+            "schema": {
+              "enum": [
+                "electronics",
+                "computers",
+                "home",
+                "kitchen",
+                "home-improvement",
+                "garden",
+                "beauty",
+                "hpc",
+                "apparel",
+                "baby-products",
+                "books",
+                "toys",
+                "videogames",
+                "sporting-goods",
+                "automotive",
+                "office-products",
+                "pet-supplies",
+                "grocery",
+                "musical-instruments",
+                "gift-cards"
+              ],
+              "type": "string",
+              "default": "electronics"
+            },
+            "example": "electronics"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "description": "1 = ranks 1-50, 2 = ranks 51-100",
+            "schema": {
+              "type": "integer",
+              "default": 1
+            },
+            "example": 1
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Rows in one page, 1 to 200 (default 50).",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200,
+              "default": 50
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "description": "Rows to skip before the page starts (default 0).",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Fields"
+          },
+          {
+            "$ref": "#/components/parameters/Cursor"
+          },
+          {
+            "$ref": "#/components/parameters/MaxAge"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The data, as JSON.",
+            "headers": {
+              "RateLimit-Limit": {
+                "description": "Requests the key may make in the current window.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Remaining": {
+                "description": "Requests left in the current window.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Reset": {
+                "description": "Seconds until the window starts again.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "x-maviapi-unknown-params": {
+                "description": "Query params this endpoint does not take, comma separated; they were ignored. Send `x-maviapi-strict: 1` to get a free `400 unknown_param` instead.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Age": {
+                "description": "Seconds since the data was read from the site, as the body's `age`.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "x-maviapi-fetched-at": {
+                "description": "When the data was read from the site (ISO 8601, UTC), as the body's `fetched_at`.",
+                "schema": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "category": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "electronics"
+                        },
+                        "page": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "example": 1
+                        },
+                        "count": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "example": 50
+                        },
+                        "products": {
+                          "type": [
+                            "array",
+                            "null"
+                          ],
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "rank": {
+                                "type": [
+                                  "integer",
+                                  "null"
+                                ],
+                                "example": 1
+                              },
+                              "asin": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "B0FCMTJSYJ"
+                              },
+                              "title": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "URUCHI Ekran Koruyucu iPhone 18 Pro Max / 17 Pro Max İle Uyumlu PREMIUM Hizalama Aparatlı ve Takılırken Camın Altında Kesinlikle Toz Bırakmayan Darbelere Karşı Ekstra Güçlü HD Ekran Koruyucu Cam"
+                              },
+                              "url": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "https://www.amazon.com.tr/dp/B0FCMTJSYJ"
+                              },
+                              "image": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "https://images-eu.ssl-images-amazon.com/images/I/813nLWCz3oL._AC_UL300_SR300,200_.jpg"
+                              },
+                              "price": {
+                                "type": [
+                                  "integer",
+                                  "null"
+                                ],
+                                "example": 300
+                              },
+                              "currency": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "TRY"
+                              },
+                              "rating": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ],
+                                "example": 4.1
+                              },
+                              "rating_count": {
+                                "type": [
+                                  "integer",
+                                  "null"
+                                ],
+                                "example": 3884
+                              }
+                            }
+                          }
+                        },
+                        "pagination": {
+                          "type": [
+                            "object",
+                            "null"
+                          ],
+                          "properties": {
+                            "count": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ],
+                              "example": 50
+                            },
+                            "has_more": {
+                              "type": [
+                                "boolean",
+                                "null"
+                              ],
+                              "example": true
+                            },
+                            "next_cursor": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "WzEsImUxOWUzOGU1IixudWxsLDAseyJwYWdlIjoyfV0"
+                            }
+                          }
+                        },
+                        "fetched_at": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "2026-12-05T00:41:42.864Z"
+                        },
+                        "age": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "example": 0
+                        }
+                      }
+                    },
+                    "cached": {
+                      "type": "boolean",
+                      "description": "Whether this answer was served from the stored copy."
+                    },
+                    "source": {
+                      "description": "Where the data was read from."
+                    },
+                    "pagination": {
+                      "type": "object",
+                      "properties": {
+                        "total": {
+                          "type": "integer"
+                        },
+                        "limit": {
+                          "type": "integer"
+                        },
+                        "offset": {
+                          "type": "integer"
+                        },
+                        "count": {
+                          "type": "integer"
+                        },
+                        "has_more": {
+                          "type": "boolean"
+                        },
+                        "next_cursor": {
+                          "$ref": "#/components/schemas/NextCursor"
+                        }
+                      }
+                    },
+                    "fetched_at": {
+                      "$ref": "#/components/schemas/FetchedAt"
+                    },
+                    "age": {
+                      "$ref": "#/components/schemas/Age"
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "cached",
+                    "source"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "402": {
+            "$ref": "#/components/responses/CreditLimitReached"
+          },
+          "403": {
+            "$ref": "#/components/responses/AccountSuspended"
+          },
+          "410": {
+            "$ref": "#/components/responses/CursorExpired"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "502": {
+            "$ref": "#/components/responses/UpstreamFailed"
+          }
+        }
+      }
+    },
+    "/deals": {
+      "get": {
+        "operationId": "deals",
+        "summary": "Deals",
+        "description": "Current deals from Amazon Türkiye's \"Günün Fırsatları\" (Today's Deals) page, 30 per page in the site's order.\n\nPrices are in TRY and the previous price is null when the site shows none. The expiration time (Europe/Istanbul offset) is set only for deals that show a countdown. Seller is not shown on the deals page: call /products/{asin} for seller and stock text. Also returns whether a next page exists and fetched_at, the moment the data was read.\n\nEach successful request uses 5 credits.\n\nAn answer is kept up to 6 hours and given again to the same request; `age` (or the `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or `max_age=0` to read the site now.",
+        "x-credits": 5,
+        "x-maviapi-stored-for": 21600,
+        "parameters": [
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "description": "department to list deals for, \"all\" for every department",
+            "schema": {
+              "enum": [
+                "all",
+                "garden",
+                "baby",
+                "computers",
+                "electronics",
+                "pet-supplies",
+                "home",
+                "grocery",
+                "beauty",
+                "books",
+                "fashion",
+                "kitchen",
+                "musical-instruments",
+                "office-products",
+                "automotive",
+                "toys",
+                "health",
+                "sports",
+                "videogames",
+                "home-improvement"
+              ],
+              "type": "string",
+              "default": "all"
+            },
+            "example": "all"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "description": "result page, starting at 1 (30 deals per page)",
+            "schema": {
+              "type": "integer",
+              "default": 1
+            },
+            "example": 1
+          },
+          {
+            "$ref": "#/components/parameters/MaxAge"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The data, as JSON.",
+            "headers": {
+              "RateLimit-Limit": {
+                "description": "Requests the key may make in the current window.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Remaining": {
+                "description": "Requests left in the current window.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Reset": {
+                "description": "Seconds until the window starts again.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "x-maviapi-unknown-params": {
+                "description": "Query params this endpoint does not take, comma separated; they were ignored. Send `x-maviapi-strict: 1` to get a free `400 unknown_param` instead.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Age": {
+                "description": "Seconds since the data was read from the site, as the body's `age`.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "x-maviapi-fetched-at": {
+                "description": "When the data was read from the site (ISO 8601, UTC), as the body's `fetched_at`.",
+                "schema": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "category": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "all"
+                        },
+                        "page": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "example": 1
+                        },
+                        "page_size": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "example": 30
+                        },
+                        "fetched_at": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "2026-12-02T13:01:00+03:00"
+                        },
+                        "has_next_page": {
+                          "type": [
+                            "boolean",
+                            "null"
+                          ],
+                          "example": true
+                        },
+                        "count": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "example": 30
+                        },
+                        "deals": {
+                          "type": [
+                            "array",
+                            "null"
+                          ],
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "position": {
+                                "type": [
+                                  "integer",
+                                  "null"
+                                ],
+                                "example": 1
+                              },
+                              "asin": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "B0CKLKFJGQ"
+                              },
+                              "title": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "Delonghi Magnifica Plus Otomatik Kahve Makinesi, 18 İçecek, ECAM322.70.SB | LatteCrema Hot Teknolojisi, Ekstra Shot Espresso Fonksiyonu, 18 Soğuk ve Sıcak İçecek, 4 Kullancı Profili"
+                              },
+                              "url": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "https://www.amazon.com.tr/dp/B0CKLKFJGQ"
+                              },
+                              "image": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "https://m.media-amazon.com/images/I/71UckHQvRRL.jpg"
+                              },
+                              "price": {
+                                "type": [
+                                  "integer",
+                                  "null"
+                                ],
+                                "example": 29999
+                              },
+                              "previous_price": {
+                                "type": "null",
+                                "example": null
+                              },
+                              "currency": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "TRY"
+                              },
+                              "discount_percent": {
+                                "type": "null",
+                                "example": null
+                              },
+                              "promotions": {
+                                "type": [
+                                  "array",
+                                  "null"
+                                ],
+                                "items": {
+                                  "type": "string",
+                                  "example": "365 günün en düşük fiyatı"
+                                }
+                              },
+                              "prime_only": {
+                                "type": [
+                                  "boolean",
+                                  "null"
+                                ],
+                                "example": false
+                              },
+                              "price_label": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "Fırsatın Fiyatı"
+                              },
+                              "deal_id": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "59913331"
+                              },
+                              "deal_type": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "BEST_DEAL"
+                              },
+                              "deal_state": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "AVAILABLE"
+                              },
+                              "percent_claimed": {
+                                "type": "null",
+                                "example": null
+                              },
+                              "deal_ends_at": {
+                                "type": "null",
+                                "example": null
+                              },
+                              "rating": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ],
+                                "example": 4.1
+                              },
+                              "rating_count": {
+                                "type": [
+                                  "integer",
+                                  "null"
+                                ],
+                                "example": 326
+                              },
+                              "department_ids": {
+                                "type": [
+                                  "array",
+                                  "null"
+                                ],
+                                "items": {
+                                  "type": "string",
+                                  "example": "12466781031"
+                                }
+                              },
+                              "brand_id": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "234070"
+                              }
+                            }
+                          }
+                        },
+                        "pagination": {
+                          "type": [
+                            "object",
+                            "null"
+                          ],
+                          "properties": {
+                            "count": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ],
+                              "example": 30
+                            },
+                            "has_more": {
+                              "type": [
+                                "boolean",
+                                "null"
+                              ],
+                              "example": true
+                            },
+                            "next_cursor": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "WzEsIjQ3NjM0ZDFiIixudWxsLDAseyJwYWdlIjoyfV0"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "cached": {
+                      "type": "boolean",
+                      "description": "Whether this answer was served from the stored copy."
+                    },
+                    "source": {
+                      "description": "Where the data was read from."
+                    },
+                    "fetched_at": {
+                      "$ref": "#/components/schemas/FetchedAt"
+                    },
+                    "age": {
+                      "$ref": "#/components/schemas/Age"
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "cached",
+                    "source"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "402": {
+            "$ref": "#/components/responses/CreditLimitReached"
+          },
+          "403": {
+            "$ref": "#/components/responses/AccountSuspended"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "502": {
+            "$ref": "#/components/responses/UpstreamFailed"
+          }
+        }
+      }
+    },
+    "/explore": {
+      "get": {
+        "operationId": "explore",
+        "summary": "Explore",
+        "description": "A search result page or a best-seller page with full product detail (and optionally top reviews) attached to the top items.\n\nSponsored results are left out of a search. Detail has the same fields as /products/{asin}, reviews (up to 10) the same as /products/{asin}/reviews. Items beyond the top N have detail null. Best-seller items come in rank order, so position is the best-seller rank.\n\nEach successful request uses 5 credits.\n\nAn answer is kept up to 6 hours and given again to the same request; `age` (or the `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or `max_age=0` to read the site now.",
+        "x-credits": 5,
+        "x-maviapi-stored-for": 21600,
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "query",
+            "required": false,
+            "description": "\"search\" (uses q, category, sort, page) or \"bestsellers\" (uses category, page)",
+            "schema": {
+              "enum": [
+                "search",
+                "bestsellers"
+              ],
+              "type": "string",
+              "default": "search"
+            },
+            "example": "search"
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "description": "search text (kind=search)",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": "airfryer"
+            },
+            "example": "airfryer"
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "description": "search department alias (kind=search, default all) or best-seller department (kind=bestsellers, default electronics)",
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "aps",
+                    "electronics",
+                    "computers",
+                    "home",
+                    "kitchen",
+                    "garden",
+                    "baby",
+                    "pets",
+                    "grocery",
+                    "stripbooks",
+                    "beauty",
+                    "fashion",
+                    "mi",
+                    "office-products",
+                    "automotive",
+                    "toys",
+                    "videogames",
+                    "hpc",
+                    "sports",
+                    "diy",
+                    "warehouse-deals",
+                    "home-improvement",
+                    "apparel",
+                    "baby-products",
+                    "books",
+                    "sporting-goods",
+                    "pet-supplies",
+                    "musical-instruments",
+                    "gift-cards"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "description": "relevance, price-asc, price-desc, rating, newest, bestsellers (kind=search)",
+            "schema": {
+              "enum": [
+                "relevance",
+                "price-asc",
+                "price-desc",
+                "rating",
+                "newest",
+                "bestsellers"
+              ],
+              "type": "string",
+              "default": "relevance"
+            },
+            "example": "relevance"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "description": "source page; for bestsellers 1 = ranks 1-50, 2 = ranks 51-100",
+            "schema": {
+              "type": "integer",
+              "default": 1
+            },
+            "example": 1
+          },
+          {
+            "name": "details",
+            "in": "query",
+            "required": false,
+            "description": "how many top items get full product detail (0-5)",
+            "schema": {
+              "type": "integer",
+              "default": 3
+            },
+            "example": 3
+          },
+          {
+            "name": "reviews",
+            "in": "query",
+            "required": false,
+            "description": "include up to 10 top reviews in each detail",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            },
+            "example": false
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Rows in one page, 1 to 200 (default 50).",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200,
+              "default": 50
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "description": "Rows to skip before the page starts (default 0).",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Fields"
+          },
+          {
+            "$ref": "#/components/parameters/Cursor"
+          },
+          {
+            "$ref": "#/components/parameters/MaxAge"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The data, as JSON.",
+            "headers": {
+              "RateLimit-Limit": {
+                "description": "Requests the key may make in the current window.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Remaining": {
+                "description": "Requests left in the current window.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Reset": {
+                "description": "Seconds until the window starts again.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "x-maviapi-unknown-params": {
+                "description": "Query params this endpoint does not take, comma separated; they were ignored. Send `x-maviapi-strict: 1` to get a free `400 unknown_param` instead.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Age": {
+                "description": "Seconds since the data was read from the site, as the body's `age`.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "x-maviapi-fetched-at": {
+                "description": "When the data was read from the site (ISO 8601, UTC), as the body's `fetched_at`.",
+                "schema": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "search"
+                        },
+                        "query": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "airfryer"
+                        },
+                        "category": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "aps"
+                        },
+                        "sort": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "relevance"
+                        },
+                        "page": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "example": 1
+                        },
+                        "total_results_text": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "3.000 üzeri sonuç arasından 1-48 arası gösteriliyor. Aranan ürün: \"airfryer\""
+                        },
+                        "total_results": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "example": 3000
+                        },
+                        "details": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "example": 3
+                        },
+                        "reviews": {
+                          "type": [
+                            "boolean",
+                            "null"
+                          ],
+                          "example": false
+                        },
+                        "count": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "example": 44
+                        },
+                        "items": {
+                          "type": [
+                            "array",
+                            "null"
+                          ],
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "position": {
+                                "type": [
+                                  "integer",
+                                  "null"
+                                ],
+                                "example": 1
+                              },
+                              "asin": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "B0CSFM2VVF"
+                              },
+                              "title": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "Conti CDF-451 Prime Airfryer Yağsız Fritöz 4.5 L"
+                              },
+                              "url": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "https://www.amazon.com.tr/dp/B0CSFM2VVF"
+                              },
+                              "price": {
+                                "type": [
+                                  "integer",
+                                  "null"
+                                ],
+                                "example": 2199
+                              },
+                              "rating": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ],
+                                "example": 3.8
+                              },
+                              "rating_count": {
+                                "type": [
+                                  "integer",
+                                  "null"
+                                ],
+                                "example": 4
+                              },
+                              "image": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "https://m.media-amazon.com/images/I/51B+e4JKvdL._AC_UL320_.jpg"
+                              },
+                              "sponsored": {
+                                "type": [
+                                  "boolean",
+                                  "null"
+                                ],
+                                "example": false
+                              },
+                              "detail": {
+                                "type": [
+                                  "object",
+                                  "null"
+                                ],
+                                "properties": {
+                                  "asin": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ],
+                                    "example": "B0CSFM2VVF"
+                                  },
+                                  "url": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ],
+                                    "example": "https://www.amazon.com.tr/dp/B0CSFM2VVF"
+                                  },
+                                  "title": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ],
+                                    "example": "Conti CDF-451 Prime Airfryer Yağsız Fritöz 4.5 L"
+                                  },
+                                  "brand": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ],
+                                    "example": "conti"
+                                  },
+                                  "authors": {
+                                    "type": [
+                                      "array",
+                                      "null"
+                                    ],
+                                    "items": {}
+                                  },
+                                  "store_url": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ],
+                                    "example": "https://www.amazon.com.tr/stores/Conti/page/3FEA8807-9178-4DC2-9885-344B9CA38A60"
+                                  },
+                                  "price": {
+                                    "type": [
+                                      "integer",
+                                      "null"
+                                    ],
+                                    "example": 2199
+                                  },
+                                  "list_price": {
+                                    "type": "null",
+                                    "example": null
+                                  },
+                                  "discount_percent": {
+                                    "type": "null",
+                                    "example": null
+                                  },
+                                  "currency": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ],
+                                    "example": "TRY"
+                                  },
+                                  "availability": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ],
+                                    "example": "Stokta sadece 16 adet kaldı."
+                                  },
+                                  "in_stock": {
+                                    "type": [
+                                      "boolean",
+                                      "null"
+                                    ],
+                                    "example": true
+                                  },
+                                  "rating": {
+                                    "type": [
+                                      "number",
+                                      "null"
+                                    ],
+                                    "example": 3.8
+                                  },
+                                  "rating_count": {
+                                    "type": [
+                                      "integer",
+                                      "null"
+                                    ],
+                                    "example": 4
+                                  },
+                                  "rating_histogram": {
+                                    "type": [
+                                      "object",
+                                      "null"
+                                    ],
+                                    "properties": {
+                                      "1": {
+                                        "type": [
+                                          "integer",
+                                          "null"
+                                        ],
+                                        "example": 30
+                                      },
+                                      "2": {
+                                        "type": "null",
+                                        "example": null
+                                      },
+                                      "3": {
+                                        "type": "null",
+                                        "example": null
+                                      },
+                                      "4": {
+                                        "type": "null",
+                                        "example": null
+                                      },
+                                      "5": {
+                                        "type": [
+                                          "integer",
+                                          "null"
+                                        ],
+                                        "example": 70
+                                      }
+                                    }
+                                  },
+                                  "seller": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ],
+                                    "example": "Electronika-AC"
+                                  },
+                                  "ships_from": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ],
+                                    "example": "Amazon"
+                                  },
+                                  "best_seller_rank": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ],
+                                    "example": "Mutfak Şu kategoride 1.869. sırada: (Mutfak Şu kategorideki En Popüler 100 Ürünü göster:) Sıcak Hava Fritözleri Şu kategoride 8. sırada:"
+                                  },
+                                  "delivery": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ],
+                                    "example": "ÜCRETSİZ teslimat 7 Aralık Pazartesi"
+                                  },
+                                  "categories": {
+                                    "type": [
+                                      "array",
+                                      "null"
+                                    ],
+                                    "items": {
+                                      "type": "string",
+                                      "example": "Mutfak"
+                                    }
+                                  },
+                                  "features": {
+                                    "type": [
+                                      "array",
+                                      "null"
+                                    ],
+                                    "items": {
+                                      "type": "string",
+                                      "example": "* Daha Az Yağ ile Lezzetli Sonuçlar: Hızlı hava sirkülasyonu teknolojisi sayesinde geleneksel kızartmaya göre çok daha az yağ kullanarak çıtır ve lezzetli yiyecekler hazırlamanıza yardımcı olur. * 4.5 L Geniş Kapasite: Günlük kullanım ve aile boyu porsiyonlar için ideal kapasite sunar. Patates, tavuk, köfte, sebze ve atıştırmalıkları tek seferde hazırlayabilirsiniz."
+                                    }
+                                  },
+                                  "description": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ],
+                                    "example": "Conti CDF-451 Prime Airfryer, mutfağınızda daha sağlıklı ve pratik yemekler hazırlamanız için geliştirilmiş modern bir sıcak hava fritözüdür. 4.5 litrelik geniş kapasitesi sayesinde aile kullanımı için ideal olup patates, tavuk, et, balık, sebze, börek ve atıştırmalıkların hızlı şekilde hazırlanmasına yardımcı olur. Gelişmiş hızlı hava sirkülasyonu teknolojisi sayesinde yiyeceklerin dışı çıtır, içi yumuşak kalırken geleneksel kızartmalara göre çok daha az yağ kullanımı sağlar. Böylece hem lezzetten ödün vermeden hem de daha hafif yemekler hazırlayabilirsiniz. Dijital dokunmatik LED ekranı sayesinde sıcaklık ve süre ayarlarını kolayca kontrol edebilir, 80°C ile 200°C arasında ihtiyacınıza uygun pişirme sıcaklığını seçebilirsiniz. 8 adet otomatik program farklı tarifler için ideal pişirme seçenekleri sunar ve kullanım kolaylığı sağlar. Şık siyah tasarımı, yapışmaz iç haznesi ve kolay temizlenebilir yapısıyla mutfakta hem estetik hem de fonksiyonel bir yardımcıdır. Conti CDF-451 Prime Airfryer, 2 yıl Digicom servis garantisi ile güvenle kullanılabilir."
+                                  },
+                                  "specs": {
+                                    "type": [
+                                      "object",
+                                      "null"
+                                    ],
+                                    "properties": {
+                                      "Marka Adı": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ],
+                                        "example": "conti"
+                                      },
+                                      "Ürünün Öne Çıkan Özelliği": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ],
+                                        "example": "Dijital Dokunmatik LED Ekran, 8 Otomatik Program, 80-200°C Sıcaklık Ayarı, Yapışmaz Hazne,Kolay Temizlik"
+                                      },
+                                      "ASIN": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ],
+                                        "example": "B0CSFM2VVF"
+                                      },
+                                      "Obs utan återkoppling, kommer vi att visa ”okänd”": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ],
+                                        "example": "bilinmiyor"
+                                      }
+                                    }
+                                  },
+                                  "images": {
+                                    "type": [
+                                      "array",
+                                      "null"
+                                    ],
+                                    "items": {
+                                      "type": "string",
+                                      "example": "https://m.media-amazon.com/images/I/51B+e4JKvdL._AC_SL1000_.jpg"
+                                    }
+                                  },
+                                  "variant_selection": {
+                                    "type": "null",
+                                    "example": null
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "pagination": {
+                          "type": [
+                            "object",
+                            "null"
+                          ],
+                          "properties": {
+                            "count": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ],
+                              "example": 44
+                            },
+                            "has_more": {
+                              "type": [
+                                "boolean",
+                                "null"
+                              ],
+                              "example": true
+                            },
+                            "next_cursor": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "WzEsIjhmYjc2OGM5IixudWxsLDAseyJwYWdlIjoyfV0"
+                            }
+                          }
+                        },
+                        "fetched_at": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "2026-12-05T00:41:51.933Z"
+                        },
+                        "age": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "example": 0
+                        }
+                      }
+                    },
+                    "cached": {
+                      "type": "boolean",
+                      "description": "Whether this answer was served from the stored copy."
+                    },
+                    "source": {
+                      "description": "Where the data was read from."
+                    },
+                    "pagination": {
+                      "type": "object",
+                      "properties": {
+                        "total": {
+                          "type": "integer"
+                        },
+                        "limit": {
+                          "type": "integer"
+                        },
+                        "offset": {
+                          "type": "integer"
+                        },
+                        "count": {
+                          "type": "integer"
+                        },
+                        "has_more": {
+                          "type": "boolean"
+                        },
+                        "next_cursor": {
+                          "$ref": "#/components/schemas/NextCursor"
+                        }
+                      }
+                    },
+                    "fetched_at": {
+                      "$ref": "#/components/schemas/FetchedAt"
+                    },
+                    "age": {
+                      "$ref": "#/components/schemas/Age"
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "cached",
+                    "source"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "402": {
+            "$ref": "#/components/responses/CreditLimitReached"
+          },
+          "403": {
+            "$ref": "#/components/responses/AccountSuspended"
+          },
+          "410": {
+            "$ref": "#/components/responses/CursorExpired"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "502": {
+            "$ref": "#/components/responses/UpstreamFailed"
+          }
+        }
+      }
+    },
+    "/products/{asin}": {
+      "get": {
+        "operationId": "productsByAsin",
+        "summary": "Product",
+        "description": "Full detail for one Amazon Türkiye product by ASIN: price, rating, seller, availability, images and specs.\n\nPrice fields are null when the product has no buy-box offer.\n\nEach successful request uses 5 credits.\n\nAn answer is kept up to 6 hours and given again to the same request; `age` (or the `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or `max_age=0` to read the site now.",
+        "x-credits": 5,
+        "x-maviapi-stored-for": 21600,
+        "parameters": [
+          {
+            "name": "asin",
+            "in": "path",
+            "required": true,
+            "description": "Amazon product id (10 characters; ISBN-10 for books), e.g. \"B0D22SCBFW\"",
+            "schema": {
+              "type": "string"
+            },
+            "example": "B0D22SCBFW"
+          },
+          {
+            "$ref": "#/components/parameters/MaxAge"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The data, as JSON.",
+            "headers": {
+              "RateLimit-Limit": {
+                "description": "Requests the key may make in the current window.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Remaining": {
+                "description": "Requests left in the current window.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Reset": {
+                "description": "Seconds until the window starts again.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "x-maviapi-unknown-params": {
+                "description": "Query params this endpoint does not take, comma separated; they were ignored. Send `x-maviapi-strict: 1` to get a free `400 unknown_param` instead.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Age": {
+                "description": "Seconds since the data was read from the site, as the body's `age`.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "x-maviapi-fetched-at": {
+                "description": "When the data was read from the site (ISO 8601, UTC), as the body's `fetched_at`.",
+                "schema": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "asin": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "B0D22SCBFW"
+                        },
+                        "url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "https://www.amazon.com.tr/dp/B0D22SCBFW"
+                        },
+                        "title": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "Anker Soundcore K20i Kulak İçi Bluetooth Kulaklık, 36 Saat Çalma Süresi, Hızlı Şarj, ENC 2 Mikrofon, IPX5 Su Geçirmez, Mavi - A3994"
+                        },
+                        "brand": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "Soundcore"
+                        },
+                        "authors": {
+                          "type": [
+                            "array",
+                            "null"
+                          ],
+                          "items": {}
+                        },
+                        "store_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "https://www.amazon.com.tr/stores/Ankersoundcore/page/6200E3D4-A906-4FFC-9290-5D3E8EB694C9"
+                        },
+                        "price": {
+                          "type": "null",
+                          "example": null
+                        },
+                        "list_price": {
+                          "type": "null",
+                          "example": null
+                        },
+                        "discount_percent": {
+                          "type": "null",
+                          "example": null
+                        },
+                        "currency": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "TRY"
+                        },
+                        "availability": {
+                          "type": "null",
+                          "example": null
+                        },
+                        "in_stock": {
+                          "type": [
+                            "boolean",
+                            "null"
+                          ],
+                          "example": false
+                        },
+                        "rating": {
+                          "type": [
+                            "number",
+                            "null"
+                          ],
+                          "example": 3.9
+                        },
+                        "rating_count": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "example": 4804
+                        },
+                        "rating_histogram": {
+                          "type": [
+                            "object",
+                            "null"
+                          ],
+                          "properties": {
+                            "1": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ],
+                              "example": 14
+                            },
+                            "2": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ],
+                              "example": 6
+                            },
+                            "3": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ],
+                              "example": 9
+                            },
+                            "4": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ],
+                              "example": 17
+                            },
+                            "5": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ],
+                              "example": 54
+                            }
+                          }
+                        },
+                        "seller": {
+                          "type": "null",
+                          "example": null
+                        },
+                        "ships_from": {
+                          "type": "null",
+                          "example": null
+                        },
+                        "best_seller_rank": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "Elektronik Şu kategoride 805. sırada: (Elektronik Şu kategorideki En Popüler 100 Ürünü göster:) Kulak Üstü Kulaklıklar Şu kategoride 59. sırada:"
+                        },
+                        "delivery": {
+                          "type": "null",
+                          "example": null
+                        },
+                        "categories": {
+                          "type": [
+                            "array",
+                            "null"
+                          ],
+                          "items": {
+                            "type": "string",
+                            "example": "Elektronik"
+                          }
+                        },
+                        "features": {
+                          "type": [
+                            "array",
+                            "null"
+                          ],
+                          "items": {
+                            "type": "string",
+                            "example": "Kesintisiz Müzik Deneyimi: Soundcore K20i şarj kutusu ile 36 saate kadar müziğin keyfini çıkarın. Sadece 10 dakikalık hızlı şarj ile 5 saatlik çalma süresi ile müziğiniz her an sizinle."
+                          }
+                        },
+                        "description": {
+                          "type": "null",
+                          "example": null
+                        },
+                        "specs": {
+                          "type": [
+                            "object",
+                            "null"
+                          ],
+                          "properties": {
+                            "Marka Adı": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "Soundcore"
+                            },
+                            "Model Numarası": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "A3994"
+                            },
+                            "Model Adı": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "A3994"
+                            },
+                            "Dahil Olan Bileşenler": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "Kablosuz Şarj Kutusu, Kulaklık Süngeri"
+                            },
+                            "Yaş Aralığı Açıklaması": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "Yetişkin"
+                            },
+                            "Garanti Bilgileri": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "24"
+                            },
+                            "Ambalaj Türü": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "FFP"
+                            },
+                            "Öğelerin Sayısı": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "1"
+                            },
+                            "Seri Numarası": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "20"
+                            },
+                            "UPC": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "194644039042 194644057091"
+                            },
+                            "Takım Adı": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "KULAKLIKLAR"
+                            },
+                            "Nesil": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "54 EU"
+                            },
+                            "Paket Sayısı": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "1"
+                            },
+                            "Üretici": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "Anker Soundcore"
+                            },
+                            "İmzalı": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "Hayır"
+                            },
+                            "Parça Numarası": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "A3994"
+                            },
+                            "ASIN": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "B0D22SCBFW"
+                            },
+                            "Kulaklığın kulağa yerleşimi": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "Kulak İçi"
+                            },
+                            "Kulaklık Form Faktörü": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "Kulak İçinde"
+                            },
+                            "Kulaklık Şekli": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "Açılı kulak kancası veya kanat"
+                            },
+                            "Renk": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "Mavi"
+                            },
+                            "Tasarım Adı": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "Yarı kulak içi"
+                            },
+                            "Taşıma Kutusu Rengi": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "Mavi"
+                            },
+                            "Ürünün Ağırlığı": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "0.1 Pound"
+                            },
+                            "Taşıma Kutusu Uzunluğu": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "58.9 Milimetre"
+                            },
+                            "Taşıma Kutusu Genişliği": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "44.8 Milimetre"
+                            },
+                            "Taşıma Kutusu Yüksekliği": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "26.3 Milimetre"
+                            },
+                            "Taşıma Kutusu Ağırlığı": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "36 Gram"
+                            },
+                            "Birim Sayısı": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "2 birim"
+                            },
+                            "Empedans": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "16 Ohm"
+                            },
+                            "Ses Kontrolü": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "Çevresel Gürültü Önleme"
+                            },
+                            "Ses Sürücüsü Türü": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "Dinamik Sürücü"
+                            },
+                            "Ses Gecikme Süresi": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "260 Milisaniye"
+                            },
+                            "Ses Sürücüsü Boyutu": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "13 Milimetre"
+                            },
+                            "Dahili Mikrofon": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "Evet"
+                            },
+                            "Gürültü Kontrolü Özellikleri": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "environmental_noise_cancellation"
+                            },
+                            "Frekans Aralığı": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "20 Hz - 20.000 Hz"
+                            },
+                            "Malzeme": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "Plastik"
+                            },
+                            "Ürünün Özel Kullanım Alanları": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "Müzik dinleme, işe gidip gelme, telefon"
+                            },
+                            "Ürün İçin Önerilen Kullanım Alanları": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "Oyun, Müzik Dinleme, Podcast'ler"
+                            },
+                            "Uyumlu Cihazlar": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "[Çeşitli Bluetooth özellikli cihazlar]"
+                            },
+                            "Kablo Özelliği": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "Kablo Olmadan"
+                            },
+                            "Su Geçirmezlik Düzeyi": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "Suya Dayanıklı"
+                            },
+                            "Taşıma Kutusu Malzemesi": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "Plastik"
+                            },
+                            "Özellikleri": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "Ultra Çalma Süresi, Yarı Kulak İçi Konfor, Hafif, Evrensel Telefon Kontrolü, Suya Dayanıklı"
+                            },
+                            "Elektrikli mi?": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "Hayır"
+                            },
+                            "Kulaklık Girişi": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "Jack yok"
+                            },
+                            "Bağlantı Teknolojiisi": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "Kablosuz"
+                            },
+                            "Kablosuz İletişim Teknolojisi": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "Bluetooth"
+                            },
+                            "Bluetooth Menzili": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "10 Metre"
+                            },
+                            "Bluetooth Sürümü": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "5.3"
+                            },
+                            "Donanım Arabirimi": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "USB"
+                            },
+                            "Giriş Cihazı Arayüzü": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "Bluetooth"
+                            },
+                            "Bluetooth desteği var mı?": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "Evet"
+                            },
+                            "Kontrol Türü": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "Dokunmatik Kontrol"
+                            },
+                            "Kontrol Yöntemi": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "Dokunmatik"
+                            },
+                            "Kumanda Türü": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "Bluetooth Kablosuz"
+                            },
+                            "Charging Time": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "3 Saat"
+                            },
+                            "Pil Ömrü": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "36 Saat"
+                            },
+                            "Taşıma Kutusu Pili Ortalama Ömrü": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "36 Saat"
+                            },
+                            "Taşıma Kutusu Pili Şarj Süresi": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "3 Saat"
+                            },
+                            "Taşıma Kutusu Pili Kapasitesi": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "700 Milliamp Saat"
+                            },
+                            "Marka": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "Soundcore"
+                            },
+                            "Kulak Yerleştirme": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "Kulak İçi"
+                            },
+                            "Form Faktörü": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "Kulak İçinde"
+                            }
+                          }
+                        },
+                        "images": {
+                          "type": [
+                            "array",
+                            "null"
+                          ],
+                          "items": {
+                            "type": "string",
+                            "example": "https://m.media-amazon.com/images/I/41Maic3RIgL._AC_SL1500_.jpg"
+                          }
+                        },
+                        "variant_selection": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "Mavi"
+                        },
+                        "fetched_at": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "2026-12-05T00:41:47.605Z"
+                        },
+                        "age": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "example": 0
+                        }
+                      }
+                    },
+                    "cached": {
+                      "type": "boolean",
+                      "description": "Whether this answer was served from the stored copy."
+                    },
+                    "source": {
+                      "description": "Where the data was read from."
+                    },
+                    "fetched_at": {
+                      "$ref": "#/components/schemas/FetchedAt"
+                    },
+                    "age": {
+                      "$ref": "#/components/schemas/Age"
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "cached",
+                    "source"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "402": {
+            "$ref": "#/components/responses/CreditLimitReached"
+          },
+          "403": {
+            "$ref": "#/components/responses/AccountSuspended"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "502": {
+            "$ref": "#/components/responses/UpstreamFailed"
+          }
+        }
+      }
+    },
+    "/products/{asin}/reviews": {
+      "get": {
+        "operationId": "productsReviewsByAsin",
+        "summary": "Product Reviews",
+        "description": "Top customer reviews shown on an Amazon Türkiye product page, usually 10-15.\n\nTurkish reviews come first, then top reviews from other Amazon countries. Also returns the product's total rating count.\n\nEach successful request uses 5 credits.\n\nAn answer is kept up to 6 hours and given again to the same request; `age` (or the `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or `max_age=0` to read the site now.",
+        "x-credits": 5,
+        "x-maviapi-stored-for": 21600,
+        "parameters": [
+          {
+            "name": "asin",
+            "in": "path",
+            "required": true,
+            "description": "Amazon product id (10 characters; ISBN-10 for books), e.g. \"B0D22SCBFW\"",
+            "schema": {
+              "type": "string"
+            },
+            "example": "B0D22SCBFW"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Rows in one page, 1 to 200 (default 50).",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200,
+              "default": 50
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "description": "Rows to skip before the page starts (default 0).",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Fields"
+          },
+          {
+            "$ref": "#/components/parameters/Cursor"
+          },
+          {
+            "$ref": "#/components/parameters/MaxAge"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The data, as JSON.",
+            "headers": {
+              "RateLimit-Limit": {
+                "description": "Requests the key may make in the current window.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Remaining": {
+                "description": "Requests left in the current window.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Reset": {
+                "description": "Seconds until the window starts again.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "x-maviapi-unknown-params": {
+                "description": "Query params this endpoint does not take, comma separated; they were ignored. Send `x-maviapi-strict: 1` to get a free `400 unknown_param` instead.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Age": {
+                "description": "Seconds since the data was read from the site, as the body's `age`.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "x-maviapi-fetched-at": {
+                "description": "When the data was read from the site (ISO 8601, UTC), as the body's `fetched_at`.",
+                "schema": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "asin": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "B0D22SCBFW"
+                        },
+                        "url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "https://www.amazon.com.tr/dp/B0D22SCBFW"
+                        },
+                        "rating_count": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "example": 4804
+                        },
+                        "count": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "example": 13
+                        },
+                        "reviews": {
+                          "type": [
+                            "array",
+                            "null"
+                          ],
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "RHX8AO2926BQ6"
+                              },
+                              "title": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "ses çok iyi"
+                              },
+                              "rating": {
+                                "type": [
+                                  "integer",
+                                  "null"
+                                ],
+                                "example": 5
+                              },
+                              "author": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "Ali"
+                              },
+                              "date": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "2026-11-25"
+                              },
+                              "country": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "Türkiye"
+                              },
+                              "date_text": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "Türkiye’de 25 Kasım 2026 tarihinde değerlendirildi"
+                              },
+                              "verified_purchase": {
+                                "type": [
+                                  "boolean",
+                                  "null"
+                                ],
+                                "example": true
+                              },
+                              "variant": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "Renk: Siyah"
+                              },
+                              "body": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "ürün çok güzel seste çok güzel tşkler"
+                              },
+                              "helpful_votes": {
+                                "type": [
+                                  "integer",
+                                  "null"
+                                ],
+                                "example": 0
+                              },
+                              "url": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "https://www.amazon.com.tr/gp/customer-reviews/RHX8AO2926BQ6"
+                              }
+                            }
+                          }
+                        },
+                        "pagination": {
+                          "type": [
+                            "object",
+                            "null"
+                          ],
+                          "properties": {
+                            "count": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ],
+                              "example": 13
+                            },
+                            "has_more": {
+                              "type": [
+                                "boolean",
+                                "null"
+                              ],
+                              "example": false
+                            },
+                            "next_cursor": {
+                              "type": "null",
+                              "example": null
+                            }
+                          }
+                        },
+                        "fetched_at": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "2026-12-05T00:41:49.250Z"
+                        },
+                        "age": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "example": 0
+                        }
+                      }
+                    },
+                    "cached": {
+                      "type": "boolean",
+                      "description": "Whether this answer was served from the stored copy."
+                    },
+                    "source": {
+                      "description": "Where the data was read from."
+                    },
+                    "pagination": {
+                      "type": "object",
+                      "properties": {
+                        "total": {
+                          "type": "integer"
+                        },
+                        "limit": {
+                          "type": "integer"
+                        },
+                        "offset": {
+                          "type": "integer"
+                        },
+                        "count": {
+                          "type": "integer"
+                        },
+                        "has_more": {
+                          "type": "boolean"
+                        },
+                        "next_cursor": {
+                          "$ref": "#/components/schemas/NextCursor"
+                        }
+                      }
+                    },
+                    "fetched_at": {
+                      "$ref": "#/components/schemas/FetchedAt"
+                    },
+                    "age": {
+                      "$ref": "#/components/schemas/Age"
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "cached",
+                    "source"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "402": {
+            "$ref": "#/components/responses/CreditLimitReached"
+          },
+          "403": {
+            "$ref": "#/components/responses/AccountSuspended"
+          },
+          "410": {
+            "$ref": "#/components/responses/CursorExpired"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "502": {
+            "$ref": "#/components/responses/UpstreamFailed"
+          }
+        }
+      }
+    },
+    "/search": {
+      "get": {
+        "operationId": "search",
+        "summary": "Search",
+        "description": "Amazon Türkiye products matching a keyword, one site result page at a time, in the site's order.\n\nA page is usually 48 organic rows plus up to ~12 sponsored placements (flagged), each ASIN once. Prices are TRY. Also returns the site's total-results text and whether a next page exists.\n\nEach successful request uses 5 credits.\n\nAn answer is kept up to 6 hours and given again to the same request; `age` (or the `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or `max_age=0` to read the site now.",
+        "x-credits": 5,
+        "x-maviapi-stored-for": 21600,
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "description": "search text",
+            "schema": {
+              "type": "string",
+              "default": "kulaklık"
+            },
+            "example": "kulaklık"
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "description": "department search alias; \"aps\" = all departments",
+            "schema": {
+              "enum": [
+                "aps",
+                "electronics",
+                "computers",
+                "home",
+                "kitchen",
+                "garden",
+                "baby",
+                "pets",
+                "grocery",
+                "stripbooks",
+                "beauty",
+                "fashion",
+                "mi",
+                "office-products",
+                "automotive",
+                "toys",
+                "videogames",
+                "hpc",
+                "sports",
+                "diy",
+                "warehouse-deals"
+              ],
+              "type": "string",
+              "default": "aps"
+            },
+            "example": "aps"
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "description": "relevance, price-asc, price-desc, rating (average customer review), newest, bestsellers",
+            "schema": {
+              "enum": [
+                "relevance",
+                "price-asc",
+                "price-desc",
+                "rating",
+                "newest",
+                "bestsellers"
+              ],
+              "type": "string",
+              "default": "relevance"
+            },
+            "example": "relevance"
+          },
+          {
+            "name": "min_price",
+            "in": "query",
+            "required": false,
+            "description": "minimum price in TRY (optional)",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          {
+            "name": "max_price",
+            "in": "query",
+            "required": false,
+            "description": "maximum price in TRY (optional)",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "description": "result page on the site, starting at 1",
+            "schema": {
+              "type": "integer",
+              "default": 1
+            },
+            "example": 1
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Rows in one page, 1 to 200 (default 50).",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200,
+              "default": 50
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "description": "Rows to skip before the page starts (default 0).",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Fields"
+          },
+          {
+            "$ref": "#/components/parameters/Cursor"
+          },
+          {
+            "$ref": "#/components/parameters/MaxAge"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The data, as JSON.",
+            "headers": {
+              "RateLimit-Limit": {
+                "description": "Requests the key may make in the current window.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Remaining": {
+                "description": "Requests left in the current window.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Reset": {
+                "description": "Seconds until the window starts again.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "x-maviapi-unknown-params": {
+                "description": "Query params this endpoint does not take, comma separated; they were ignored. Send `x-maviapi-strict: 1` to get a free `400 unknown_param` instead.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Age": {
+                "description": "Seconds since the data was read from the site, as the body's `age`.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "x-maviapi-fetched-at": {
+                "description": "When the data was read from the site (ISO 8601, UTC), as the body's `fetched_at`.",
+                "schema": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "query": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "kulaklık"
+                        },
+                        "category": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "aps"
+                        },
+                        "sort": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "relevance"
+                        },
+                        "page": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "example": 1
+                        },
+                        "total_results_text": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "30.000 üzeri sonuç arasından 1-48 arası gösteriliyor. Aranan ürün: \"kulaklık\""
+                        },
+                        "total_results": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "example": 30000
+                        },
+                        "has_next_page": {
+                          "type": [
+                            "boolean",
+                            "null"
+                          ],
+                          "example": true
+                        },
+                        "count": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "example": 58
+                        },
+                        "products": {
+                          "type": [
+                            "array",
+                            "null"
+                          ],
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "position": {
+                                "type": [
+                                  "integer",
+                                  "null"
+                                ],
+                                "example": 1
+                              },
+                              "asin": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "B0CRTYZG5C"
+                              },
+                              "title": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "Sponsorlu Reklam - Soundcore R50i NC Kulak İçi Bluetooth Kulaklık, Gürültü Engelleme, Güçlü Bas, 45 Saat Çalma Süresi, 2'si 1 Arada Kılıf ve Telefon Standı, IP54 Su Geçirmez, Siyah - A3959"
+                              },
+                              "url": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "https://www.amazon.com.tr/dp/B0CRTYZG5C"
+                              },
+                              "image": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "https://m.media-amazon.com/images/I/51FoZ5tvQOL._AC_UL320_.jpg"
+                              },
+                              "price": {
+                                "type": [
+                                  "integer",
+                                  "null"
+                                ],
+                                "example": 2199
+                              },
+                              "list_price": {
+                                "type": "null",
+                                "example": null
+                              },
+                              "currency": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "TRY"
+                              },
+                              "rating": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ],
+                                "example": 4.4
+                              },
+                              "rating_count": {
+                                "type": [
+                                  "integer",
+                                  "null"
+                                ],
+                                "example": 47848
+                              },
+                              "bought_past_month": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "Geçen ay 100 adetten fazla satın alındı"
+                              },
+                              "delivery": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "ÜCRETSİZ teslimat 7 Ara Pzt veya en hızlı teslimat Bugün"
+                              },
+                              "sponsored": {
+                                "type": [
+                                  "boolean",
+                                  "null"
+                                ],
+                                "example": true
+                              }
+                            }
+                          }
+                        },
+                        "pagination": {
+                          "type": [
+                            "object",
+                            "null"
+                          ],
+                          "properties": {
+                            "count": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ],
+                              "example": 58
+                            },
+                            "has_more": {
+                              "type": [
+                                "boolean",
+                                "null"
+                              ],
+                              "example": true
+                            },
+                            "next_cursor": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "WzEsIjhhZjEzOWI3IixudWxsLDAseyJwYWdlIjoyfV0"
+                            }
+                          }
+                        },
+                        "fetched_at": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "2026-12-05T00:41:45.785Z"
+                        },
+                        "age": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "example": 0
+                        }
+                      }
+                    },
+                    "cached": {
+                      "type": "boolean",
+                      "description": "Whether this answer was served from the stored copy."
+                    },
+                    "source": {
+                      "description": "Where the data was read from."
+                    },
+                    "pagination": {
+                      "type": "object",
+                      "properties": {
+                        "total": {
+                          "type": "integer"
+                        },
+                        "limit": {
+                          "type": "integer"
+                        },
+                        "offset": {
+                          "type": "integer"
+                        },
+                        "count": {
+                          "type": "integer"
+                        },
+                        "has_more": {
+                          "type": "boolean"
+                        },
+                        "next_cursor": {
+                          "$ref": "#/components/schemas/NextCursor"
+                        }
+                      }
+                    },
+                    "fetched_at": {
+                      "$ref": "#/components/schemas/FetchedAt"
+                    },
+                    "age": {
+                      "$ref": "#/components/schemas/Age"
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "cached",
+                    "source"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "402": {
+            "$ref": "#/components/responses/CreditLimitReached"
+          },
+          "403": {
+            "$ref": "#/components/responses/AccountSuspended"
+          },
+          "410": {
+            "$ref": "#/components/responses/CursorExpired"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "502": {
+            "$ref": "#/components/responses/UpstreamFailed"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "maviapiKey": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Your maviapi API key, sent as `Authorization: Bearer <key>`. Create one at https://maviapi.com/dashboard/keys."
+      }
+    },
+    "parameters": {
+      "Fields": {
+        "name": "fields",
+        "in": "query",
+        "required": false,
+        "description": "Row fields to keep in a list answer, comma separated (at most 50). A dot reaches into an object, or into each object of an array (venue.city). A name no row has is a 400 that lists the fields a row has.",
+        "schema": {
+          "type": "string"
+        }
+      },
+      "Cursor": {
+        "name": "cursor",
+        "in": "query",
+        "required": false,
+        "description": "pagination.next_cursor of the previous page, sent with the same other params: the next page of the same stored copy of the list, so a walk never skips or repeats a row when the cache refreshes or the site reorders. A cursor for other params is 400 invalid_cursor; a copy that is gone is 410 cursor_expired (start again without cursor).",
+        "schema": {
+          "type": "string"
+        }
+      },
+      "MaxAge": {
+        "name": "max_age",
+        "in": "query",
+        "required": false,
+        "description": "Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. Without it a stored answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is refresh=true. Any other value is 400 invalid_max_age.",
+        "schema": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 86400
+        }
+      }
+    },
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "properties": {
+          "error": {
+            "type": "string",
+            "description": "Machine-readable code, e.g. `rate_limited`."
+          },
+          "message": {
+            "type": "string",
+            "description": "What went wrong, in a sentence."
+          },
+          "retryable": {
+            "type": "boolean",
+            "description": "Whether the same request may succeed later without any change. When true, wait the seconds in `Retry-After` (if sent) first."
+          }
+        }
+      },
+      "FetchedAt": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "format": "date-time",
+        "description": "When this data was read from the site (ISO 8601, UTC). Also in the x-maviapi-fetched-at header.",
+        "example": "2026-11-25T09:30:00.000Z"
+      },
+      "Age": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "Seconds since fetched_at: 0 for a fresh read, more for a stored answer. Also in the Age header.",
+        "example": 0
+      },
+      "NextCursor": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Send as `cursor`, with the same other params, for the next page of the same copy of the list; null on the last page."
+      }
+    },
+    "responses": {
+      "BadRequest": {
+        "description": "A parameter is missing or cannot be used (`bad_request`), or, with the `x-maviapi-strict: 1` request header, a query param the operation does not take was sent (`unknown_param`, with the names in `params`).",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "error": "bad_request",
+              "message": "Missing required query parameter: q",
+              "retryable": false
+            }
+          }
+        }
+      },
+      "Unauthorized": {
+        "description": "No API key was sent, or the key is invalid or revoked (`missing_api_key`, `invalid_api_key`).",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "error": "missing_api_key",
+              "message": "Provide an API key via the Authorization: Bearer <key> header.",
+              "retryable": false
+            }
+          }
+        }
+      },
+      "CreditLimitReached": {
+        "description": "The plan's credits for this period are used up.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "error": "credit_limit_reached",
+              "message": "You've used all 1,000 credits in your Free plan for this period. Upgrade your plan for a higher allotment.",
+              "retryable": false
+            }
+          }
+        }
+      },
+      "AccountSuspended": {
+        "description": "The account that owns the key is suspended.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "error": "account_banned",
+              "message": "Your account is suspended.",
+              "retryable": false
+            }
+          }
+        }
+      },
+      "RateLimited": {
+        "description": "Too many requests for this key (`rate_limited`), or too many at once for its plan (`concurrency_limited`). Wait the number of seconds in `Retry-After`.",
+        "headers": {
+          "Retry-After": {
+            "description": "Seconds to wait before retrying.",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "error": "rate_limited",
+              "message": "Rate limit exceeded for this API key (600 requests a minute).",
+              "retryable": true
+            }
+          }
+        }
+      },
+      "UpstreamFailed": {
+        "description": "The source site could not be read this time. Retrying later usually works.",
+        "headers": {
+          "Retry-After": {
+            "description": "Seconds to wait before retrying.",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "error": "scrape_failed",
+              "message": "The upstream source could not be fetched",
+              "retryable": true
+            }
+          }
+        }
+      },
+      "CursorExpired": {
+        "description": "The stored copy of the list this cursor walks is gone. Start the list again without cursor.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "error": "cursor_expired",
+              "message": "The copy of the list this cursor walks is gone. Start the list again without cursor.",
+              "retryable": false
+            }
+          }
+        }
+      }
+    }
+  }
+}
