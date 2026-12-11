@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Amazon Türkiye API",
-    "version": "2026-12-05",
+    "version": "2026-12-11",
     "description": "Search, browse best sellers and fetch product details (price, availability, ratings, specs) and customer reviews from Amazon Türkiye (amazon.com.tr).\n\nEvery request needs an API key in the `Authorization: Bearer <key>` header. Create one at https://maviapi.com/dashboard/keys. A successful request uses one credit, unless its operation says more (`x-credits`). That price covers 200 rows (or the operation's `x-credits-rows`); a request that returns more pays it again for each further page of that many rows. The `x-maviapi-credits` response header says what a request cost. A query param an operation does not take is ignored and named in the `x-maviapi-unknown-params` response header; send the `x-maviapi-strict: 1` request header to have such a request refused with a free `400 unknown_param` instead.\n\nEndpoint reference with live examples: https://maviapi.com/apis/amazon-com-tr",
     "termsOfService": "https://maviapi.com/terms"
   },
@@ -197,21 +197,21 @@
                                   "string",
                                   "null"
                                 ],
-                                "example": "B0FCMTJSYJ"
+                                "example": "B0FCMXRWX5"
                               },
                               "title": {
                                 "type": [
                                   "string",
                                   "null"
                                 ],
-                                "example": "URUCHI Ekran Koruyucu iPhone 18 Pro Max / 17 Pro Max İle Uyumlu PREMIUM Hizalama Aparatlı ve Takılırken Camın Altında Kesinlikle Toz Bırakmayan Darbelere Karşı Ekstra Güçlü HD Ekran Koruyucu Cam"
+                                "example": "URUCHI iPhone 18 Pro / 17 Pro İle Uyumlu PREMIUM Hizalama Aparatlı ve Takılırken Camın Altında Kesinlikle Toz Bırakmayan Darbelere Karşı Ekstra Güçlü HD Ekran Koruyucu Cam"
                               },
                               "url": {
                                 "type": [
                                   "string",
                                   "null"
                                 ],
-                                "example": "https://www.amazon.com.tr/dp/B0FCMTJSYJ"
+                                "example": "https://www.amazon.com.tr/dp/B0FCMXRWX5"
                               },
                               "image": {
                                 "type": [
@@ -246,7 +246,7 @@
                                   "integer",
                                   "null"
                                 ],
-                                "example": 3884
+                                "example": 3985
                               }
                             }
                           }
@@ -285,7 +285,7 @@
                             "string",
                             "null"
                           ],
-                          "example": "2026-12-05T00:41:42.864Z"
+                          "example": "2026-12-11T00:14:44.601Z"
                         },
                         "age": {
                           "type": [
@@ -1032,7 +1032,7 @@
                             "integer",
                             "null"
                           ],
-                          "example": 44
+                          "example": 46
                         },
                         "items": {
                           "type": [
@@ -1054,49 +1054,49 @@
                                   "string",
                                   "null"
                                 ],
-                                "example": "B0CSFM2VVF"
+                                "example": "B0C6GYQ3WM"
                               },
                               "title": {
                                 "type": [
                                   "string",
                                   "null"
                                 ],
-                                "example": "Conti CDF-451 Prime Airfryer Yağsız Fritöz 4.5 L"
+                                "example": "CONTİ CDF-401 FRİTO AİRFRYER YAĞSIZ FRİTÖZ (Beyaz)"
                               },
                               "url": {
                                 "type": [
                                   "string",
                                   "null"
                                 ],
-                                "example": "https://www.amazon.com.tr/dp/B0CSFM2VVF"
+                                "example": "https://www.amazon.com.tr/dp/B0C6GYQ3WM"
                               },
                               "price": {
                                 "type": [
                                   "integer",
                                   "null"
                                 ],
-                                "example": 2199
+                                "example": 1199
                               },
                               "rating": {
-                                "type": [
-                                  "number",
-                                  "null"
-                                ],
-                                "example": 3.8
-                              },
-                              "rating_count": {
                                 "type": [
                                   "integer",
                                   "null"
                                 ],
                                 "example": 4
                               },
+                              "rating_count": {
+                                "type": [
+                                  "integer",
+                                  "null"
+                                ],
+                                "example": 13
+                              },
                               "image": {
                                 "type": [
                                   "string",
                                   "null"
                                 ],
-                                "example": "https://m.media-amazon.com/images/I/51B+e4JKvdL._AC_UL320_.jpg"
+                                "example": "https://m.media-amazon.com/images/I/51dA-nkKxwL._AC_UL320_.jpg"
                               },
                               "sponsored": {
                                 "type": [
@@ -1116,28 +1116,28 @@
                                       "string",
                                       "null"
                                     ],
-                                    "example": "B0CSFM2VVF"
+                                    "example": "B0C6GYQ3WM"
                                   },
                                   "url": {
                                     "type": [
                                       "string",
                                       "null"
                                     ],
-                                    "example": "https://www.amazon.com.tr/dp/B0CSFM2VVF"
+                                    "example": "https://www.amazon.com.tr/dp/B0C6GYQ3WM"
                                   },
                                   "title": {
                                     "type": [
                                       "string",
                                       "null"
                                     ],
-                                    "example": "Conti CDF-451 Prime Airfryer Yağsız Fritöz 4.5 L"
+                                    "example": "CONTİ CDF-401 FRİTO AİRFRYER YAĞSIZ FRİTÖZ (Beyaz)"
                                   },
                                   "brand": {
                                     "type": [
                                       "string",
                                       "null"
                                     ],
-                                    "example": "conti"
+                                    "example": "Conti"
                                   },
                                   "authors": {
                                     "type": [
@@ -1158,7 +1158,7 @@
                                       "integer",
                                       "null"
                                     ],
-                                    "example": 2199
+                                    "example": 1199
                                   },
                                   "list_price": {
                                     "type": "null",
@@ -1180,7 +1180,7 @@
                                       "string",
                                       "null"
                                     ],
-                                    "example": "Stokta sadece 16 adet kaldı."
+                                    "example": "Stokta var"
                                   },
                                   "in_stock": {
                                     "type": [
@@ -1191,17 +1191,17 @@
                                   },
                                   "rating": {
                                     "type": [
-                                      "number",
+                                      "integer",
                                       "null"
                                     ],
-                                    "example": 3.8
+                                    "example": 4
                                   },
                                   "rating_count": {
                                     "type": [
                                       "integer",
                                       "null"
                                     ],
-                                    "example": 4
+                                    "example": 13
                                   },
                                   "rating_histogram": {
                                     "type": [
@@ -1214,15 +1214,21 @@
                                           "integer",
                                           "null"
                                         ],
-                                        "example": 30
+                                        "example": 10
                                       },
                                       "2": {
-                                        "type": "null",
-                                        "example": null
+                                        "type": [
+                                          "integer",
+                                          "null"
+                                        ],
+                                        "example": 11
                                       },
                                       "3": {
-                                        "type": "null",
-                                        "example": null
+                                        "type": [
+                                          "integer",
+                                          "null"
+                                        ],
+                                        "example": 11
                                       },
                                       "4": {
                                         "type": "null",
@@ -1233,7 +1239,7 @@
                                           "integer",
                                           "null"
                                         ],
-                                        "example": 70
+                                        "example": 68
                                       }
                                     }
                                   },
@@ -1256,14 +1262,14 @@
                                       "string",
                                       "null"
                                     ],
-                                    "example": "Mutfak Şu kategoride 1.869. sırada: (Mutfak Şu kategorideki En Popüler 100 Ürünü göster:) Sıcak Hava Fritözleri Şu kategoride 8. sırada:"
+                                    "example": "Mutfak Şu kategoride 205. sırada: (Mutfak Şu kategorideki En Popüler 100 Ürünü göster:) Sıcak Hava Fritözleri Şu kategoride 2. sırada:"
                                   },
                                   "delivery": {
                                     "type": [
                                       "string",
                                       "null"
                                     ],
-                                    "example": "ÜCRETSİZ teslimat 7 Aralık Pazartesi"
+                                    "example": "ÜCRETSİZ teslimat 13 Aralık Pazar"
                                   },
                                   "categories": {
                                     "type": [
@@ -1282,7 +1288,7 @@
                                     ],
                                     "items": {
                                       "type": "string",
-                                      "example": "* Daha Az Yağ ile Lezzetli Sonuçlar: Hızlı hava sirkülasyonu teknolojisi sayesinde geleneksel kızartmaya göre çok daha az yağ kullanarak çıtır ve lezzetli yiyecekler hazırlamanıza yardımcı olur. * 4.5 L Geniş Kapasite: Günlük kullanım ve aile boyu porsiyonlar için ideal kapasite sunar. Patates, tavuk, köfte, sebze ve atıştırmalıkları tek seferde hazırlayabilirsiniz."
+                                      "example": "ŞIK TASARIM: Minimal ve modern görünümüyle mutfağınıza temiz bir estetik katar"
                                     }
                                   },
                                   "description": {
@@ -1290,7 +1296,7 @@
                                       "string",
                                       "null"
                                     ],
-                                    "example": "Conti CDF-451 Prime Airfryer, mutfağınızda daha sağlıklı ve pratik yemekler hazırlamanız için geliştirilmiş modern bir sıcak hava fritözüdür. 4.5 litrelik geniş kapasitesi sayesinde aile kullanımı için ideal olup patates, tavuk, et, balık, sebze, börek ve atıştırmalıkların hızlı şekilde hazırlanmasına yardımcı olur. Gelişmiş hızlı hava sirkülasyonu teknolojisi sayesinde yiyeceklerin dışı çıtır, içi yumuşak kalırken geleneksel kızartmalara göre çok daha az yağ kullanımı sağlar. Böylece hem lezzetten ödün vermeden hem de daha hafif yemekler hazırlayabilirsiniz. Dijital dokunmatik LED ekranı sayesinde sıcaklık ve süre ayarlarını kolayca kontrol edebilir, 80°C ile 200°C arasında ihtiyacınıza uygun pişirme sıcaklığını seçebilirsiniz. 8 adet otomatik program farklı tarifler için ideal pişirme seçenekleri sunar ve kullanım kolaylığı sağlar. Şık siyah tasarımı, yapışmaz iç haznesi ve kolay temizlenebilir yapısıyla mutfakta hem estetik hem de fonksiyonel bir yardımcıdır. Conti CDF-451 Prime Airfryer, 2 yıl Digicom servis garantisi ile güvenle kullanılabilir."
+                                    "example": "Conti CDF-401 Frito Airfryer, şık tasarımıyla mutfağınıza modern ve temiz bir görünüm kazandırır. 2 litrelik kompakt haznesi, 1-2 kişilik porsiyonlar için ideal bir çözüm sunar; özellikle küçük mutfaklar, öğrenci evleri ve ofisler için mükemmel bir seçimdir. Sıcak hava teknolojisi sayesinde dışı çıtır, içi yumuşak lezzetler hazırlarken evinize ağır yağ kokusu sinmesini engeller. Mekanik kontrol düğmeleri ile kullanımı son derece kolaydır; 80°C ile 200°C arasında ayarlanabilen sıcaklık ve 0-30 dakika arasında ayarlanabilen zamanlayıcı sayesinde yemeklerinizi zahmetsizce pişirebilirsiniz. 1000 Watt gücüyle hızlı ve verimli bir pişirme deneyimi sunar. Yapışmaz haznesi su ve süngerle kolayca temizlenebilir, böylece temizlik süreci de pratik hale gelir. Karmaşık menülerle uğraşmadan, çevrilebilir düğmelerle anında pişirmeye başlayabilirsiniz."
                                   },
                                   "specs": {
                                     "type": [
@@ -1298,26 +1304,215 @@
                                       "null"
                                     ],
                                     "properties": {
+                                      "Özellikleri": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ],
+                                        "example": "Kokusuz Kızartma, Mekanik Sıcaklık Ayarı (80°c - 200°c), Mekanik Zaman Ayarı (0-30 Dakika), Yapışmaz Hazne, Yağsız Kızartma Teknolojisi"
+                                      },
+                                      "Watt Çıkış Gücü": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ],
+                                        "example": "1000 Vat"
+                                      },
+                                      "Elektrik Gücü": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ],
+                                        "example": "1000 watt"
+                                      },
+                                      "Voltaj": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ],
+                                        "example": "220 Volt"
+                                      },
+                                      "Kontrol Yöntemi": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ],
+                                        "example": "Basma Düğmesi"
+                                      },
+                                      "Minimum Sıcaklık Ayarı": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ],
+                                        "example": "80 Santigrat Derece"
+                                      },
+                                      "Kumanda Türü": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ],
+                                        "example": "Mekanik Döner Düğme (Zaman Ve Isı)"
+                                      },
+                                      "Maksimum Sıcaklık Ayarı": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ],
+                                        "example": "200 Santigrat Derece"
+                                      },
+                                      "Ürün Boyutları D x G x Y": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ],
+                                        "example": "21D x 28G x 26Y santimetre"
+                                      },
+                                      "Kapasite": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ],
+                                        "example": "2 Litre"
+                                      },
+                                      "Boyut": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ],
+                                        "example": "2 Litre"
+                                      },
+                                      "Malzeme": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ],
+                                        "example": "Abs Plastik, Paslanmaz Çelik Iç Aksamlar, Yapışmaz Kaplı Metal Hazne"
+                                      },
+                                      "Yapışmaz Kaplamaya Sahiptir": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ],
+                                        "example": "Evet"
+                                      },
+                                      "Dış Malzeme": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ],
+                                        "example": "Plastik"
+                                      },
+                                      "Bulaşık makinesine dayanıklı mı?": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ],
+                                        "example": "Hayır"
+                                      },
+                                      "Ürün Bakım Talimatları": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ],
+                                        "example": "Aşındırıcı Temizlik Malzemeleri Kullanmayın., Gövdeyi Nemli Bez Ile Silin; Suya Daldırmayın., Hazneyi Tamamen Kurutun Ve Ardından Cihaza Takın., Hazneyi Temizlemeden Önce Cihazın Fişini Çekin Ve Soğumasını Bekleyin., Yapışmaz Hazneyi Su Ve Süngerle Kolayca Temizleyin."
+                                      },
+                                      "İç Malzeme": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ],
+                                        "example": "Yapışmaz Kaplı Metal Hazne"
+                                      },
+                                      "Ürün İçin Önerilen Kullanım Alanları": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ],
+                                        "example": "1-2 Kişilik Porsiyonlar Için Pişirme, Atıştırmalık Hazırlama, Hava Kızartma, Ofis Kullanımı, Patates Kızartması Hazırlama, Tavuk Ve Et Pişirme, Yağsız Kızartma, Öğrenci Evi Kullanımı"
+                                      },
                                       "Marka Adı": {
                                         "type": [
                                           "string",
                                           "null"
                                         ],
-                                        "example": "conti"
+                                        "example": "Conti"
                                       },
-                                      "Ürünün Öne Çıkan Özelliği": {
+                                      "Model Adı": {
                                         "type": [
                                           "string",
                                           "null"
                                         ],
-                                        "example": "Dijital Dokunmatik LED Ekran, 8 Otomatik Program, 80-200°C Sıcaklık Ayarı, Yapışmaz Hazne,Kolay Temizlik"
+                                        "example": "Cdf-401 Frito"
+                                      },
+                                      "Model Numarası": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ],
+                                        "example": "Cdf-401"
+                                      },
+                                      "Üretim Yılı": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ],
+                                        "example": "2023"
+                                      },
+                                      "Paket Sayısı": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ],
+                                        "example": "1"
+                                      },
+                                      "Öğelerin Sayısı": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ],
+                                        "example": "1"
+                                      },
+                                      "Yapılandırma": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ],
+                                        "example": "Kompakt Masa Üstü"
+                                      },
+                                      "Birim Sayısı": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ],
+                                        "example": "1.0 Adet"
+                                      },
+                                      "Üretici": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ],
+                                        "example": "Conti"
+                                      },
+                                      "Orijin Ülke": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ],
+                                        "example": "Türkiye"
                                       },
                                       "ASIN": {
                                         "type": [
                                           "string",
                                           "null"
                                         ],
-                                        "example": "B0CSFM2VVF"
+                                        "example": "B0C6GYQ3WM"
+                                      },
+                                      "Renk": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ],
+                                        "example": "Beyaz"
                                       },
                                       "Obs utan återkoppling, kommer vi att visa ”okänd”": {
                                         "type": [
@@ -1325,6 +1520,20 @@
                                           "null"
                                         ],
                                         "example": "bilinmiyor"
+                                      },
+                                      "Önemli Özellik": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ],
+                                        "example": "Kokusuz Kızartma, Mekanik Sıcaklık Ayarı (80°c - 200°c), Mekanik Zaman Ayarı (0-30 Dakika), Yapışmaz Hazne, Yağsız Kızartma Teknolojisi Daha fazla göster"
+                                      },
+                                      "Ürün Boyutları": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ],
+                                        "example": "21D x 28G x 26Y santimetre"
                                       }
                                     }
                                   },
@@ -1335,12 +1544,15 @@
                                     ],
                                     "items": {
                                       "type": "string",
-                                      "example": "https://m.media-amazon.com/images/I/51B+e4JKvdL._AC_SL1000_.jpg"
+                                      "example": "https://m.media-amazon.com/images/I/51dA-nkKxwL._AC_SL1000_.jpg"
                                     }
                                   },
                                   "variant_selection": {
-                                    "type": "null",
-                                    "example": null
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ],
+                                    "example": "Beyaz"
                                   }
                                 }
                               }
@@ -1358,7 +1570,7 @@
                                 "integer",
                                 "null"
                               ],
-                              "example": 44
+                              "example": 46
                             },
                             "has_more": {
                               "type": [
@@ -1381,7 +1593,7 @@
                             "string",
                             "null"
                           ],
-                          "example": "2026-12-05T00:41:51.933Z"
+                          "example": "2026-12-11T00:14:57.579Z"
                         },
                         "age": {
                           "type": [
@@ -1577,8 +1789,11 @@
                           "example": "https://www.amazon.com.tr/stores/Ankersoundcore/page/6200E3D4-A906-4FFC-9290-5D3E8EB694C9"
                         },
                         "price": {
-                          "type": "null",
-                          "example": null
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "example": 1275
                         },
                         "list_price": {
                           "type": "null",
@@ -1596,15 +1811,18 @@
                           "example": "TRY"
                         },
                         "availability": {
-                          "type": "null",
-                          "example": null
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "Stokta var"
                         },
                         "in_stock": {
                           "type": [
                             "boolean",
                             "null"
                           ],
-                          "example": false
+                          "example": true
                         },
                         "rating": {
                           "type": [
@@ -1618,7 +1836,7 @@
                             "integer",
                             "null"
                           ],
-                          "example": 4804
+                          "example": 4846
                         },
                         "rating_histogram": {
                           "type": [
@@ -1664,23 +1882,32 @@
                           }
                         },
                         "seller": {
-                          "type": "null",
-                          "example": null
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "Anker Türkiye Resmi Mağazası"
                         },
                         "ships_from": {
-                          "type": "null",
-                          "example": null
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "Amazon"
                         },
                         "best_seller_rank": {
                           "type": [
                             "string",
                             "null"
                           ],
-                          "example": "Elektronik Şu kategoride 805. sırada: (Elektronik Şu kategorideki En Popüler 100 Ürünü göster:) Kulak Üstü Kulaklıklar Şu kategoride 59. sırada:"
+                          "example": "Elektronik Şu kategoride 987. sırada: (Elektronik Şu kategorideki En Popüler 100 Ürünü göster:) Kulak Üstü Kulaklıklar Şu kategoride 41. sırada:"
                         },
                         "delivery": {
-                          "type": "null",
-                          "example": null
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "ÜCRETSİZ teslimat 13 Aralık Pazar"
                         },
                         "categories": {
                           "type": [
@@ -1746,6 +1973,13 @@
                                 "null"
                               ],
                               "example": "Yetişkin"
+                            },
+                            "Orijin Ülke": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "Çin"
                             },
                             "Garanti Bilgileri": {
                               "type": [
@@ -2191,7 +2425,7 @@
                             "string",
                             "null"
                           ],
-                          "example": "2026-12-05T00:41:47.605Z"
+                          "example": "2026-12-11T00:14:48.856Z"
                         },
                         "age": {
                           "type": [
@@ -2366,7 +2600,7 @@
                             "integer",
                             "null"
                           ],
-                          "example": 4804
+                          "example": 4846
                         },
                         "count": {
                           "type": [
@@ -2501,7 +2735,7 @@
                             "string",
                             "null"
                           ],
-                          "example": "2026-12-05T00:41:49.250Z"
+                          "example": "2026-12-11T00:14:51.488Z"
                         },
                         "age": {
                           "type": [
@@ -2813,14 +3047,14 @@
                             "string",
                             "null"
                           ],
-                          "example": "30.000 üzeri sonuç arasından 1-48 arası gösteriliyor. Aranan ürün: \"kulaklık\""
+                          "example": "8.000 üzeri sonuç arasından 1-48 arası gösteriliyor. Aranan ürün: \"kulaklık\""
                         },
                         "total_results": {
                           "type": [
                             "integer",
                             "null"
                           ],
-                          "example": 30000
+                          "example": 8000
                         },
                         "has_next_page": {
                           "type": [
@@ -2834,7 +3068,7 @@
                             "integer",
                             "null"
                           ],
-                          "example": 58
+                          "example": 59
                         },
                         "products": {
                           "type": [
@@ -2856,35 +3090,35 @@
                                   "string",
                                   "null"
                                 ],
-                                "example": "B0CRTYZG5C"
+                                "example": "B0D22SCBFW"
                               },
                               "title": {
                                 "type": [
                                   "string",
                                   "null"
                                 ],
-                                "example": "Sponsorlu Reklam - Soundcore R50i NC Kulak İçi Bluetooth Kulaklık, Gürültü Engelleme, Güçlü Bas, 45 Saat Çalma Süresi, 2'si 1 Arada Kılıf ve Telefon Standı, IP54 Su Geçirmez, Siyah - A3959"
+                                "example": "Sponsorlu Reklam - Anker Soundcore K20i Kulak İçi Bluetooth Kulaklık, 36 Saat Çalma Süresi, Hızlı Şarj, ENC 2 Mikrofon, IPX5 Su Geçirmez, Mavi - A3994"
                               },
                               "url": {
                                 "type": [
                                   "string",
                                   "null"
                                 ],
-                                "example": "https://www.amazon.com.tr/dp/B0CRTYZG5C"
+                                "example": "https://www.amazon.com.tr/dp/B0D22SCBFW"
                               },
                               "image": {
                                 "type": [
                                   "string",
                                   "null"
                                 ],
-                                "example": "https://m.media-amazon.com/images/I/51FoZ5tvQOL._AC_UL320_.jpg"
+                                "example": "https://m.media-amazon.com/images/I/41Maic3RIgL._AC_UL320_.jpg"
                               },
                               "price": {
                                 "type": [
                                   "integer",
                                   "null"
                                 ],
-                                "example": 2199
+                                "example": 1275
                               },
                               "list_price": {
                                 "type": "null",
@@ -2902,28 +3136,25 @@
                                   "number",
                                   "null"
                                 ],
-                                "example": 4.4
+                                "example": 3.9
                               },
                               "rating_count": {
                                 "type": [
                                   "integer",
                                   "null"
                                 ],
-                                "example": 47848
+                                "example": 4846
                               },
                               "bought_past_month": {
-                                "type": [
-                                  "string",
-                                  "null"
-                                ],
-                                "example": "Geçen ay 100 adetten fazla satın alındı"
+                                "type": "null",
+                                "example": null
                               },
                               "delivery": {
                                 "type": [
                                   "string",
                                   "null"
                                 ],
-                                "example": "ÜCRETSİZ teslimat 7 Ara Pzt veya en hızlı teslimat Bugün"
+                                "example": "ÜCRETSİZ teslimat 13 Ara Paz veya en hızlı teslimat Bugün"
                               },
                               "sponsored": {
                                 "type": [
@@ -2946,7 +3177,7 @@
                                 "integer",
                                 "null"
                               ],
-                              "example": 58
+                              "example": 59
                             },
                             "has_more": {
                               "type": [
@@ -2969,7 +3200,7 @@
                             "string",
                             "null"
                           ],
-                          "example": "2026-12-05T00:41:45.785Z"
+                          "example": "2026-12-11T00:14:46.997Z"
                         },
                         "age": {
                           "type": [

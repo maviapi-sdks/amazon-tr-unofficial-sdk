@@ -181,7 +181,7 @@ A request the API answers with an error status raises an `ApiError` (in Go, retu
 
 ## Endpoint reference
 
-Base URL: `https://api.maviapi.com/v1/sites/amazon-com-tr`. API version 2026-12-05. The same contract is in [`openapi.json`](openapi.json).
+Base URL: `https://api.maviapi.com/v1/sites/amazon-com-tr`. API version 2026-12-11. The same contract is in [`openapi.json`](openapi.json).
 
 ### `GET /bestsellers`
 
@@ -217,14 +217,14 @@ Parameters:
     "products": [
       {
         "rank": 1,
-        "asin": "B0FCMTJSYJ",
-        "title": "URUCHI Ekran Koruyucu iPhone 18 Pro Max / 17 Pro Max İle Uyumlu PREMIUM Hizalama Aparatlı ve Takılırken Camın Altında Kesinlikle Toz Bırakmayan Darbelere Karşı Ekstra Güçlü HD Ekran Koruyucu Cam",
-        "url": "https://www.amazon.com.tr/dp/B0FCMTJSYJ",
+        "asin": "B0FCMXRWX5",
+        "title": "URUCHI iPhone 18 Pro / 17 Pro İle Uyumlu PREMIUM Hizalama Aparatlı ve Takılırken Camın Altında Kesinlikle Toz Bırakmayan Darbelere Karşı Ekstra Güçlü HD Ekran Koruyucu Cam",
+        "url": "https://www.amazon.com.tr/dp/B0FCMXRWX5",
         "image": "https://images-eu.ssl-images-amazon.com/images/I/813nLWCz3oL._AC_UL300_SR300,200_.jpg",
         "price": 300,
         "currency": "TRY",
         "rating": 4.1,
-        "rating_count": 3884
+        "rating_count": 3985
       }
     ],
     "pagination": {
@@ -232,7 +232,7 @@ Parameters:
       "has_more": true,
       "next_cursor": "WzEsImUxOWUzOGU1IixudWxsLDAseyJwYWdlIjoyfV0"
     },
-    "fetched_at": "2026-12-05T00:41:42.864Z",
+    "fetched_at": "2026-12-11T00:14:44.601Z",
     "age": 0
   },
   "cached": null,
@@ -368,72 +368,101 @@ Parameters:
     "total_results": 3000,
     "details": 3,
     "reviews": false,
-    "count": 44,
+    "count": 46,
     "items": [
       {
         "position": 1,
-        "asin": "B0CSFM2VVF",
-        "title": "Conti CDF-451 Prime Airfryer Yağsız Fritöz 4.5 L",
-        "url": "https://www.amazon.com.tr/dp/B0CSFM2VVF",
-        "price": 2199,
-        "rating": 3.8,
-        "rating_count": 4,
-        "image": "https://m.media-amazon.com/images/I/51B+e4JKvdL._AC_UL320_.jpg",
+        "asin": "B0C6GYQ3WM",
+        "title": "CONTİ CDF-401 FRİTO AİRFRYER YAĞSIZ FRİTÖZ (Beyaz)",
+        "url": "https://www.amazon.com.tr/dp/B0C6GYQ3WM",
+        "price": 1199,
+        "rating": 4,
+        "rating_count": 13,
+        "image": "https://m.media-amazon.com/images/I/51dA-nkKxwL._AC_UL320_.jpg",
         "sponsored": false,
         "detail": {
-          "asin": "B0CSFM2VVF",
-          "url": "https://www.amazon.com.tr/dp/B0CSFM2VVF",
-          "title": "Conti CDF-451 Prime Airfryer Yağsız Fritöz 4.5 L",
-          "brand": "conti",
+          "asin": "B0C6GYQ3WM",
+          "url": "https://www.amazon.com.tr/dp/B0C6GYQ3WM",
+          "title": "CONTİ CDF-401 FRİTO AİRFRYER YAĞSIZ FRİTÖZ (Beyaz)",
+          "brand": "Conti",
           "authors": [
             null
           ],
           "store_url": "https://www.amazon.com.tr/stores/Conti/page/3FEA8807-9178-4DC2-9885-344B9CA38A60",
-          "price": 2199,
+          "price": 1199,
           "list_price": null,
           "discount_percent": null,
           "currency": "TRY",
-          "availability": "Stokta sadece 16 adet kaldı.",
+          "availability": "Stokta var",
           "in_stock": true,
-          "rating": 3.8,
-          "rating_count": 4,
+          "rating": 4,
+          "rating_count": 13,
           "rating_histogram": {
-            "1": 30,
-            "2": null,
-            "3": null,
+            "1": 10,
+            "2": 11,
+            "3": 11,
             "4": null,
-            "5": 70
+            "5": 68
           },
           "seller": "Electronika-AC",
           "ships_from": "Amazon",
-          "best_seller_rank": "Mutfak Şu kategoride 1.869. sırada: (Mutfak Şu kategorideki En Popüler 100 Ürünü göster:) Sıcak Hava Fritözleri Şu kategoride 8. sırada:",
-          "delivery": "ÜCRETSİZ teslimat 7 Aralık Pazartesi",
+          "best_seller_rank": "Mutfak Şu kategoride 205. sırada: (Mutfak Şu kategorideki En Popüler 100 Ürünü göster:) Sıcak Hava Fritözleri Şu kategoride 2. sırada:",
+          "delivery": "ÜCRETSİZ teslimat 13 Aralık Pazar",
           "categories": [
             "Mutfak"
           ],
           "features": [
-            "* Daha Az Yağ ile Lezzetli Sonuçlar: Hızlı hava sirkülasyonu teknolojisi sayesinde geleneksel kızartmaya göre çok daha az yağ kullanarak çıtır ve lezzetli yiyecekler hazırlamanıza yardımcı olur. * 4.5 L Geniş Kapasite: Günlük kullanım ve aile boyu porsiyonlar için ideal kapasite sunar. Patates, tavuk, köfte, sebze ve atıştırmalıkları tek seferde hazırlayabilirsiniz."
+            "ŞIK TASARIM: Minimal ve modern görünümüyle mutfağınıza temiz bir estetik katar"
           ],
-          "description": "Conti CDF-451 Prime Airfryer, mutfağınızda daha sağlıklı ve pratik yemekler hazırlamanız için geliştirilmiş modern bir sıcak hava fritözüdür. 4.5 litrelik geniş kapasitesi sayesinde aile kullanımı için ideal olup patates, tavuk, et, balık, sebze, börek ve atıştırmalıkların hızlı şekilde hazırlanmasına yardımcı olur. Gelişmiş hızlı hava sirkülasyonu teknolojisi sayesinde yiyeceklerin dışı çıtır, içi yumuşak kalırken geleneksel kızartmalara göre çok daha az yağ kullanımı sağlar. Böylece hem lezzetten ödün vermeden hem de daha hafif yemekler hazırlayabilirsiniz. Dijital dokunmatik LED ekranı sayesinde sıcaklık ve süre ayarlarını kolayca kontrol edebilir, 80°C ile 200°C arasında ihtiyacınıza uygun pişirme sıcaklığını seçebilirsiniz. 8 adet otomatik program farklı tarifler için ideal pişirme seçenekleri sunar ve kullanım kolaylığı sağlar. Şık siyah tasarımı, yapışmaz iç haznesi ve kolay temizlenebilir yapısıyla mutfakta hem estetik hem de fonksiyonel bir yardımcıdır. Conti CDF-451 Prime Airfryer, 2 yıl Digicom servis garantisi ile güvenle kullanılabilir.",
+          "description": "Conti CDF-401 Frito Airfryer, şık tasarımıyla mutfağınıza modern ve temiz bir görünüm kazandırır. 2 litrelik kompakt haznesi, 1-2 kişilik porsiyonlar için ideal bir çözüm sunar; özellikle küçük mutfaklar, öğrenci evleri ve ofisler için mükemmel bir seçimdir. Sıcak hava teknolojisi sayesinde dışı çıtır, içi yumuşak lezzetler hazırlarken evinize ağır yağ kokusu sinmesini engeller. Mekanik kontrol düğmeleri ile kullanımı son derece kolaydır; 80°C ile 200°C arasında ayarlanabilen sıcaklık ve 0-30 dakika arasında ayarlanabilen zamanlayıcı sayesinde yemeklerinizi zahmetsizce pişirebilirsiniz. 1000 Watt gücüyle hızlı ve verimli bir pişirme deneyimi sunar. Yapışmaz haznesi su ve süngerle kolayca temizlenebilir, böylece temizlik süreci de pratik hale gelir. Karmaşık menülerle uğraşmadan, çevrilebilir düğmelerle anında pişirmeye başlayabilirsiniz.",
           "specs": {
-            "Marka Adı": "conti",
-            "Ürünün Öne Çıkan Özelliği": "Dijital Dokunmatik LED Ekran, 8 Otomatik Program, 80-200°C Sıcaklık Ayarı, Yapışmaz Hazne,Kolay Temizlik",
-            "ASIN": "B0CSFM2VVF",
-            "Obs utan återkoppling, kommer vi att visa ”okänd”": "bilinmiyor"
+            "Özellikleri": "Kokusuz Kızartma, Mekanik Sıcaklık Ayarı (80°c - 200°c), Mekanik Zaman Ayarı (0-30 Dakika), Yapışmaz Hazne, Yağsız Kızartma Teknolojisi",
+            "Watt Çıkış Gücü": "1000 Vat",
+            "Elektrik Gücü": "1000 watt",
+            "Voltaj": "220 Volt",
+            "Kontrol Yöntemi": "Basma Düğmesi",
+            "Minimum Sıcaklık Ayarı": "80 Santigrat Derece",
+            "Kumanda Türü": "Mekanik Döner Düğme (Zaman Ve Isı)",
+            "Maksimum Sıcaklık Ayarı": "200 Santigrat Derece",
+            "Ürün Boyutları D x G x Y": "21D x 28G x 26Y santimetre",
+            "Kapasite": "2 Litre",
+            "Boyut": "2 Litre",
+            "Malzeme": "Abs Plastik, Paslanmaz Çelik Iç Aksamlar, Yapışmaz Kaplı Metal Hazne",
+            "Yapışmaz Kaplamaya Sahiptir": "Evet",
+            "Dış Malzeme": "Plastik",
+            "Bulaşık makinesine dayanıklı mı?": "Hayır",
+            "Ürün Bakım Talimatları": "Aşındırıcı Temizlik Malzemeleri Kullanmayın., Gövdeyi Nemli Bez Ile Silin; Suya Daldırmayın., Hazneyi Tamamen Kurutun Ve Ardından Cihaza Takın., Hazneyi Temizlemeden Önce Cihazın Fişini Çekin Ve Soğumasını Bekleyin., Yapışmaz Hazneyi Su Ve Süngerle Kolayca Temizleyin.",
+            "İç Malzeme": "Yapışmaz Kaplı Metal Hazne",
+            "Ürün İçin Önerilen Kullanım Alanları": "1-2 Kişilik Porsiyonlar Için Pişirme, Atıştırmalık Hazırlama, Hava Kızartma, Ofis Kullanımı, Patates Kızartması Hazırlama, Tavuk Ve Et Pişirme, Yağsız Kızartma, Öğrenci Evi Kullanımı",
+            "Marka Adı": "Conti",
+            "Model Adı": "Cdf-401 Frito",
+            "Model Numarası": "Cdf-401",
+            "Üretim Yılı": "2023",
+            "Paket Sayısı": "1",
+            "Öğelerin Sayısı": "1",
+            "Yapılandırma": "Kompakt Masa Üstü",
+            "Birim Sayısı": "1.0 Adet",
+            "Üretici": "Conti",
+            "Orijin Ülke": "Türkiye",
+            "ASIN": "B0C6GYQ3WM",
+            "Renk": "Beyaz",
+            "Obs utan återkoppling, kommer vi att visa ”okänd”": "bilinmiyor",
+            "Önemli Özellik": "Kokusuz Kızartma, Mekanik Sıcaklık Ayarı (80°c - 200°c), Mekanik Zaman Ayarı (0-30 Dakika), Yapışmaz Hazne, Yağsız Kızartma Teknolojisi Daha fazla göster",
+            "Ürün Boyutları": "21D x 28G x 26Y santimetre"
           },
           "images": [
-            "https://m.media-amazon.com/images/I/51B+e4JKvdL._AC_SL1000_.jpg"
+            "https://m.media-amazon.com/images/I/51dA-nkKxwL._AC_SL1000_.jpg"
           ],
-          "variant_selection": null
+          "variant_selection": "Beyaz"
         }
       }
     ],
     "pagination": {
-      "count": 44,
+      "count": 46,
       "has_more": true,
       "next_cursor": "WzEsIjhmYjc2OGM5IixudWxsLDAseyJwYWdlIjoyfV0"
     },
-    "fetched_at": "2026-12-05T00:41:51.933Z",
+    "fetched_at": "2026-12-11T00:14:57.579Z",
     "age": 0
   },
   "cached": null,
@@ -484,14 +513,14 @@ Parameters:
       null
     ],
     "store_url": "https://www.amazon.com.tr/stores/Ankersoundcore/page/6200E3D4-A906-4FFC-9290-5D3E8EB694C9",
-    "price": null,
+    "price": 1275,
     "list_price": null,
     "discount_percent": null,
     "currency": "TRY",
-    "availability": null,
-    "in_stock": false,
+    "availability": "Stokta var",
+    "in_stock": true,
     "rating": 3.9,
-    "rating_count": 4804,
+    "rating_count": 4846,
     "rating_histogram": {
       "1": 14,
       "2": 6,
@@ -499,10 +528,10 @@ Parameters:
       "4": 17,
       "5": 54
     },
-    "seller": null,
-    "ships_from": null,
-    "best_seller_rank": "Elektronik Şu kategoride 805. sırada: (Elektronik Şu kategorideki En Popüler 100 Ürünü göster:) Kulak Üstü Kulaklıklar Şu kategoride 59. sırada:",
-    "delivery": null,
+    "seller": "Anker Türkiye Resmi Mağazası",
+    "ships_from": "Amazon",
+    "best_seller_rank": "Elektronik Şu kategoride 987. sırada: (Elektronik Şu kategorideki En Popüler 100 Ürünü göster:) Kulak Üstü Kulaklıklar Şu kategoride 41. sırada:",
+    "delivery": "ÜCRETSİZ teslimat 13 Aralık Pazar",
     "categories": [
       "Elektronik"
     ],
@@ -516,6 +545,7 @@ Parameters:
       "Model Adı": "A3994",
       "Dahil Olan Bileşenler": "Kablosuz Şarj Kutusu, Kulaklık Süngeri",
       "Yaş Aralığı Açıklaması": "Yetişkin",
+      "Orijin Ülke": "Çin",
       "Garanti Bilgileri": "24",
       "Ambalaj Türü": "FFP",
       "Öğelerin Sayısı": "1",
@@ -581,7 +611,7 @@ Parameters:
       "https://m.media-amazon.com/images/I/41Maic3RIgL._AC_SL1500_.jpg"
     ],
     "variant_selection": "Mavi",
-    "fetched_at": "2026-12-05T00:41:47.605Z",
+    "fetched_at": "2026-12-11T00:14:48.856Z",
     "age": 0
   },
   "cached": null,
@@ -622,7 +652,7 @@ Parameters:
   "data": {
     "asin": "B0D22SCBFW",
     "url": "https://www.amazon.com.tr/dp/B0D22SCBFW",
-    "rating_count": 4804,
+    "rating_count": 4846,
     "count": 13,
     "reviews": [
       {
@@ -645,7 +675,7 @@ Parameters:
       "has_more": false,
       "next_cursor": null
     },
-    "fetched_at": "2026-12-05T00:41:49.250Z",
+    "fetched_at": "2026-12-11T00:14:51.488Z",
     "age": 0
   },
   "cached": null,
@@ -701,33 +731,33 @@ Parameters:
     "category": "aps",
     "sort": "relevance",
     "page": 1,
-    "total_results_text": "30.000 üzeri sonuç arasından 1-48 arası gösteriliyor. Aranan ürün: \"kulaklık\"",
-    "total_results": 30000,
+    "total_results_text": "8.000 üzeri sonuç arasından 1-48 arası gösteriliyor. Aranan ürün: \"kulaklık\"",
+    "total_results": 8000,
     "has_next_page": true,
-    "count": 58,
+    "count": 59,
     "products": [
       {
         "position": 1,
-        "asin": "B0CRTYZG5C",
-        "title": "Sponsorlu Reklam - Soundcore R50i NC Kulak İçi Bluetooth Kulaklık, Gürültü Engelleme, Güçlü Bas, 45 Saat Çalma Süresi, 2'si 1 Arada Kılıf ve Telefon Standı, IP54 Su Geçirmez, Siyah - A3959",
-        "url": "https://www.amazon.com.tr/dp/B0CRTYZG5C",
-        "image": "https://m.media-amazon.com/images/I/51FoZ5tvQOL._AC_UL320_.jpg",
-        "price": 2199,
+        "asin": "B0D22SCBFW",
+        "title": "Sponsorlu Reklam - Anker Soundcore K20i Kulak İçi Bluetooth Kulaklık, 36 Saat Çalma Süresi, Hızlı Şarj, ENC 2 Mikrofon, IPX5 Su Geçirmez, Mavi - A3994",
+        "url": "https://www.amazon.com.tr/dp/B0D22SCBFW",
+        "image": "https://m.media-amazon.com/images/I/41Maic3RIgL._AC_UL320_.jpg",
+        "price": 1275,
         "list_price": null,
         "currency": "TRY",
-        "rating": 4.4,
-        "rating_count": 47848,
-        "bought_past_month": "Geçen ay 100 adetten fazla satın alındı",
-        "delivery": "ÜCRETSİZ teslimat 7 Ara Pzt veya en hızlı teslimat Bugün",
+        "rating": 3.9,
+        "rating_count": 4846,
+        "bought_past_month": null,
+        "delivery": "ÜCRETSİZ teslimat 13 Ara Paz veya en hızlı teslimat Bugün",
         "sponsored": true
       }
     ],
     "pagination": {
-      "count": 58,
+      "count": 59,
       "has_more": true,
       "next_cursor": "WzEsIjhhZjEzOWI3IixudWxsLDAseyJwYWdlIjoyfV0"
     },
-    "fetched_at": "2026-12-05T00:41:45.785Z",
+    "fetched_at": "2026-12-11T00:14:46.997Z",
     "age": 0
   },
   "cached": null,
@@ -754,7 +784,7 @@ Parameters:
 - [maviapi MCP server](https://maviapi.com/docs#mcp): the same API as tools for Claude, Cursor and other AI agents.
 - [All maviapi APIs](https://maviapi.com/apis?utm_source=github&utm_medium=readme&utm_campaign=sdk-amazon-com-tr). Need a website that is not there? [Ask for it](https://maviapi.com/?utm_source=github&utm_medium=readme&utm_campaign=sdk-amazon-com-tr) and get an API for it.
 
-Other unofficial SDKs: [A101](https://github.com/maviapi-sdks/a101-unofficial-sdk) · [Airbnb](https://github.com/maviapi-sdks/airbnb-unofficial-sdk) · [Booking.com](https://github.com/maviapi-sdks/booking-unofficial-sdk) · [Brave Search](https://github.com/maviapi-sdks/search-brave-unofficial-sdk) · [FlightList](https://github.com/maviapi-sdks/flightlist-unofficial-sdk) · [GetYourGuide](https://github.com/maviapi-sdks/getyourguide-unofficial-sdk) · [Google Maps](https://github.com/maviapi-sdks/google-maps-unofficial-sdk) · [Google Search](https://github.com/maviapi-sdks/google-search-unofficial-sdk) · [Hepsiburada](https://github.com/maviapi-sdks/hepsiburada-unofficial-sdk) · [Instagram](https://github.com/maviapi-sdks/instagram-unofficial-sdk) · [Kiwi.com](https://github.com/maviapi-sdks/kiwi-unofficial-sdk) · [Madrid Cultural Agenda](https://github.com/maviapi-sdks/madrid-cultural-agenda-unofficial-sdk) · [MarineTraffic](https://github.com/maviapi-sdks/marinetraffic-unofficial-sdk) · [Speedtest](https://github.com/maviapi-sdks/speedtest-unofficial-sdk) · [Trainline](https://github.com/maviapi-sdks/trainline-unofficial-sdk) · [Trendyol](https://github.com/maviapi-sdks/trendyol-unofficial-sdk) · [Tripadvisor](https://github.com/maviapi-sdks/tripadvisor-unofficial-sdk) · [Yemeksepeti](https://github.com/maviapi-sdks/yemeksepeti-unofficial-sdk) · [YouTube](https://github.com/maviapi-sdks/youtube-unofficial-sdk)
+Other unofficial SDKs: [A101](https://github.com/maviapi-sdks/a101-unofficial-sdk) · [Airbnb](https://github.com/maviapi-sdks/airbnb-unofficial-sdk) · [Booking.com](https://github.com/maviapi-sdks/booking-unofficial-sdk) · [Brave Search](https://github.com/maviapi-sdks/search-brave-unofficial-sdk) · [Bubilet](https://github.com/maviapi-sdks/bubilet-unofficial-sdk) · [FlightList](https://github.com/maviapi-sdks/flightlist-unofficial-sdk) · [GetYourGuide](https://github.com/maviapi-sdks/getyourguide-unofficial-sdk) · [Google Maps](https://github.com/maviapi-sdks/google-maps-unofficial-sdk) · [Google Search](https://github.com/maviapi-sdks/google-search-unofficial-sdk) · [Hepsiburada](https://github.com/maviapi-sdks/hepsiburada-unofficial-sdk) · [Instagram](https://github.com/maviapi-sdks/instagram-unofficial-sdk) · [Kiwi.com](https://github.com/maviapi-sdks/kiwi-unofficial-sdk) · [Madrid Cultural Agenda](https://github.com/maviapi-sdks/madrid-cultural-agenda-unofficial-sdk) · [MarineTraffic](https://github.com/maviapi-sdks/marinetraffic-unofficial-sdk) · [Speedtest](https://github.com/maviapi-sdks/speedtest-unofficial-sdk) · [Trainline](https://github.com/maviapi-sdks/trainline-unofficial-sdk) · [Trendyol](https://github.com/maviapi-sdks/trendyol-unofficial-sdk) · [Tripadvisor](https://github.com/maviapi-sdks/tripadvisor-unofficial-sdk) · [Yemeksepeti](https://github.com/maviapi-sdks/yemeksepeti-unofficial-sdk) · [YouTube](https://github.com/maviapi-sdks/youtube-unofficial-sdk)
 
 ## License
 
